@@ -1,6 +1,3 @@
-Proving termination by decreasing Repr
-======================================
-
 This page describes how `Repr` sets can be used to prove termination of recursive method calls.
 It requires some understanding of dynamic frames, `Repr` sets, and `modifies` clauses.
 Chapters 8 and 9 of [Using Dafny, an Automatic Program Verifier](http://leino.science/papers/krml221.pdf) provide a good introduction to this.
