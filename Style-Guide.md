@@ -32,12 +32,20 @@ static const MONTHS_IN_A_YEAR := 12;
 ### Method Prefix
 Avoid redundant names when variables or methods are in a class/module.
 ```dafny
-class Integer
-{
+class Integer {
+
+    // The following method converts the given integer
+    // to a string.
+    //
     // this method name can be simplified to ToString()
     // so that the method call is Integer.ToString(i)
     // instead of Integer.IntegerToString(i).
 
+    // YES
+    method ToString(i: int) returns (s: string)
+        ...
+
+    // NO
     method IntegerToString(i: int) returns (s: string)
         ...
 }
@@ -46,13 +54,30 @@ class Integer
 ## Code Layout
 
 ### Braces
-Dafny opens a new brace in a new line.
+Dafny by default opens a new brace in the same line.
 ```dafny
-method M()
-{
+module M() {
     ...
+    method Met() {
+        ...
+    }
 }
 ```
+In case the method (or function, lemma, etc) signature is too long to fit in one line, or in case the signature has at
+least one specification clause, the new brace goes to the new line.
+
+```dafny
+module M() {
+    ...
+    method Met(i: int) returns (j: int)
+        requires i % 2 == 0
+        ensures j > 10
+    {
+        ...
+    }
+}
+```
+
 This applies to every scope: `module`, `class`, `predicate`, `if`, `while`, and more.
 
 ### Imports
@@ -68,8 +93,7 @@ When there are more than two modules with the same method name, specify the name
 import opened MyModule
 import opened YourModule
 ...
-method M()
-{
+method MyMethod() {
     MyModule.foo();
     YourModule.foo();
 }
@@ -81,8 +105,7 @@ In case typing the full module name is cumbersome, import it with a shorthanded 
 import M = MyModuleWithACumbersomeName
 import Y = YourModuleWithACumbersomeName
 ...
-method M()
-{
+method MyMethod() {
     M.foo();
     Y.foo();
 }
@@ -122,7 +145,7 @@ method {:<attributes>} MethodName(param1: Type, param2: Type) returns (ret: Type
 When possible, put MethodName and `returns` statement in the same line, as the keyword `returns` is distinct from other
 method specification clauses, such as `modifies`, `requires`, `ensures`, and `decreases`, which can be mixed in any
 order (although not recommended for readability), while `returns` should always be right after the parameter
-definitions.
+definitions. Each method specification clause should be in a separate line.
 
 In case the Method signature is too long, we can break it down.
 ```dafny
@@ -159,10 +182,9 @@ In a lot of cases, Dafny does not require parentheses around expressions. Here a
 ```dafny
 // YES
 var i := 1;
-while i < 10
-{
-    if 1 < i
-    {
+while i < 10 {
+    ...
+    if 1 < i {
         ...
     }
     ...
@@ -170,10 +192,9 @@ while i < 10
 
 // NO
 var i := 1;
-while (i < 10)
-{
-    if (1 < i)
-    {
+while (i < 10) {
+    ...
+    if (1 < i) {
         ...
     }
     ...
@@ -199,10 +220,10 @@ method Collatz(num: nat)
     decreases *
 {
     var n := num;
-    while (1 < n)
+    while (1 < n) // unnecessary parentheses
         decreases *
     { 
-        n := if ((n % 2) == 0) then (n / 2) else ((n * 3) + 1);
+        n := if ((n % 2) == 0) then (n / 2) else ((n * 3) + 1); // unnecessary parentheses
     }
 }
 ```
@@ -210,38 +231,39 @@ method Collatz(num: nat)
 
 Avoid unnecessary whitespaces inside expressions.
 
-* Type Declaration
+#### Type Declaration
+Type declaration should have a form of `variableName: variableType`.
 ```dafny
 // YES
 var i: int := 1;
-class {:extern} Util
-{
+class {:extern} Util {
     var {:extern} Exception: System.String
 }
 
 // NO
-var i : int := 1;
-class {:extern} Util
-{
-    var {:extern} Exception : System.String
+var i : int := 1; // unnecessary whitespaces
+class {:extern} Util {
+    var {:extern} Exception : System.String // unnecessary whitespaces
 }
 ```
 
-* Function, Method, Predicate, and Lemma Declaration
+#### Function, Method, Predicate, and Lemma Declaration
+The `function`, `method`, `predicate`, and `lemma` definitions should have a form of
+`FunctionName(parameterName: parameterType, ...)`.
+
 ```dafny
 // YES
 function method Foo<int>(i: int): int
 
 // NO
-function method Foo<int> (i : int) : int
+function method Foo<int> (i : int) : int // unnecessary whitespaces
 ```
 
 Avoid too little or too many whitespaces that reduce the overall readability.
 
 ```dafny
 // YES
-lemma MyLemma<A, B>(x: seq<seq<A>>, y: B)
-{
+lemma MyLemma<A, B>(x: seq<seq<A>>, y: B) {
     ...
 }
 
@@ -259,11 +281,9 @@ strictly enforced.
 Try to name them the same in Dafny and C# whenever possible, so that in Dafny we only have to write `{:extern}`, not
 `{:extern "<name>"}`.
 
-### 
-
 ### Things to Consider
 Ask these questions before designing / implementing a program in Dafny.
 * Is this variable name / function name `X` a good name?
 * Does it make sense that this method `M` is in module `X`? Shouldn't it be in module `Y` instead?
-* Does this definition `X` belong into this file `Y.dfy`?
+* Does the definition `X` belong to the file `Y.dfy`?
 * Is `X.dfy` a good filename?
