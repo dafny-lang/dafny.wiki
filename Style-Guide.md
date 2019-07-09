@@ -1,12 +1,5 @@
-## Expressions
+_This is a preliminary version of the Dafny style guide. The style guide is currently work in progress._
 
-## Statements
-
-## Modules
-
-
----
-# Dafny Style Guide
 This style guide provides coding conventions for the Dafny code.
 
 This documentation is still in progress. Please feel free to add any more suggestions if any.
