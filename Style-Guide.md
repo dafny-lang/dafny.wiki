@@ -1,6 +1,6 @@
-This style guide provides coding conventions for the Dafny code.
+*This style guide is work in progress. Follow the discussion at https://github.com/dafny-lang/dafny/pull/304*
 
-This documentation is still in progress. Please feel free to add any more suggestions if any.
+This style guide provides coding conventions for the Dafny code.
 
 ## Naming Convention
 Any **variables** are named with `camelCase`.
