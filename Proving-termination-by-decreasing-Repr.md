@@ -60,7 +60,8 @@ So we have to use the more general approach of `Repr` sets, and rewrite the code
 trait Counter {
     ghost var Repr: set<object>
     predicate Valid() reads this, Repr
-    method inc() requires Valid() modifies Repr ensures Valid() && Repr == old(Repr)
+    method inc() requires Valid() modifies Repr 
+	             ensures Valid() && Repr == old(Repr)
     method get() returns (res: nat) requires Valid()
 }
 
@@ -86,7 +87,8 @@ class BasicCounter extends Counter {
 class LogWrapCounter extends Counter {
     var underlying: Counter;
     predicate Valid() reads this, Repr {
-        this in Repr && underlying in Repr && underlying.Repr <= Repr && this !in underlying.Repr &&
+        this in Repr && underlying in Repr && underlying.Repr <= Repr &&
+		this !in underlying.Repr &&
         underlying.Valid()
     }
     constructor(underlying: Counter) 
@@ -135,7 +137,8 @@ This problem can also be solved using `Repr` sets, because each call to `inc` sh
 trait Counter {
     ghost var Repr: set<object>
     predicate Valid() reads this, Repr
-    method inc() requires Valid() modifies Repr decreases Repr ensures Valid() && Repr == old(Repr)
+    method inc() requires Valid() modifies Repr decreases Repr 
+	             ensures Valid() && Repr == old(Repr)
     method get() returns (res: nat) requires Valid() decreases Repr
 }
 
@@ -149,7 +152,8 @@ class BasicCounter extends Counter {
         this.Repr := {this};
     }
     method inc() 
-        requires Valid() modifies Repr decreases Repr ensures Valid() && Repr == old(Repr)
+        requires Valid() modifies Repr decreases Repr 
+		                 ensures Valid() && Repr == old(Repr)
     {
         c := c + 1;
     }
@@ -161,7 +165,8 @@ class BasicCounter extends Counter {
 class LogWrapCounter extends Counter {
     var underlying: Counter;
     predicate Valid() reads this, Repr {
-        this in Repr && underlying in Repr && underlying.Repr <= Repr && this !in underlying.Repr &&
+        this in Repr && underlying in Repr && underlying.Repr <= Repr &&
+		this !in underlying.Repr &&
         underlying.Valid()
     }
     constructor(underlying: Counter) 
@@ -241,4 +246,8 @@ get is called
 3
 ```
 
+Wait, but doesn't the `Valid()` function have the same termination measure problem? 
+`LogWrapCounter.Valid()` calls `underlying.Valid()`, and how can Dafny know that there are no cycles in this recursive call?
+The answer is that for functions, Dafny implicitly uses the `reads` clause as the first component in their `decreases` clause, so `decreases Repr` is already implicitly added to all definitions of `Valid()` in this example.
 
+Similar problems occur when you want to reason about linked lists: A method which iterates over all nodes of a list would be non-terminating if the list is cyclic, and there's a video at Verification Corner where the [last example](https://www.youtube.com/watch?v=kbJO-U9Wp-s&feature=youtu.be&t=609) shows how to deal with this, using a `ghost var ListNodes` to achieve the same as we're achieving here with the `ghost var Repr`.
