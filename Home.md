@@ -6,20 +6,20 @@ Make sure to check out the Dafny tutorial at https://rise4fun.com/Dafny/tutorial
 
 ### Setup
 
-* https://github.com/dafny-lang/dafny/wiki/INSTALL
+* [INSTALL](https://github.com/dafny-lang/dafny/wiki/INSTALL)
 
 ### Best practices
 
-* https://github.com/dafny-lang/dafny/wiki/Style-Guide
+* [Style Guide](https://github.com/dafny-lang/dafny/wiki/Style-Guide)
 
 ### How-tos
 
-* https://github.com/dafny-lang/dafny/wiki/FAQ
-* https://github.com/dafny-lang/dafny/wiki/Proving-termination-by-decreasing-Repr
-* https://github.com/dafny-lang/dafny/wiki/Investigating-slow-verification-performance
+* [FAQ](https://github.com/dafny-lang/dafny/wiki/FAQ)
+* [Proving termination by decreasing Repr](https://github.com/dafny-lang/dafny/wiki/Proving-termination-by-decreasing-Repr)
+* [Investigating slow verification performance](https://github.com/dafny-lang/dafny/wiki/Investigating-slow-verification-performance)
 
 ### Development of the Dafny tool
 
-* https://github.com/dafny-lang/dafny/wiki/Running-Dafny's-test-suite
-* https://github.com/dafny-lang/dafny/wiki/JetBrains-Rider-FAQ
+* [Running Dafny's test suite](https://github.com/dafny-lang/dafny/wiki/Running-Dafny's-test-suite)
+* [JetBrains Rider FAQ](https://github.com/dafny-lang/dafny/wiki/JetBrains-Rider-FAQ)
 
