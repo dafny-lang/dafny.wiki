@@ -7,6 +7,7 @@ Make sure to check out the Dafny tutorial at https://rise4fun.com/Dafny/tutorial
 ### Setup
 
 * [INSTALL](https://github.com/dafny-lang/dafny/wiki/INSTALL)
+* [Disabling underlining of info messages](https://github.com/dafny-lang/dafny/wiki/Disable-underlining-of-info)
 
 ### Best practices
 
