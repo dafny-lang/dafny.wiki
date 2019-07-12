@@ -9,3 +9,7 @@ lit is additionally instrumented in the headers of the test files. Each `*.dfy` 
 lit stores temporary outputs in an `Output` directory adjacent to the particular test file in the directory structure. If you encounter unexpected issues, you can get additional output by running lit in verbose mode (`lit --verbose`).
 
 lit, by default, runs tests in parallel. For performance measurements, run lit with the `-j 1` option.
+
+### Cygwin
+
+**Known Issue:** When running lit on Cygwin, with Cygwin's Python installation, Dafny/Boogie seem to be confused about the correct path separator: they try to interpret files passed to it with absolute path (starting with `/`) as command line flags. A workaround is to run lit from a Windows shell using Windows' Python installation: e.g. it works for me running lit from the Anaconda prompt after installing lit there: `conda install -c conda-forge lit`. Please let us know if you know a better solution.
