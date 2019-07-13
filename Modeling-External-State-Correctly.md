@@ -125,7 +125,7 @@ method Test() {
 ```
 
 The reason why it can prove `false` is quite involved:
-The postcondition of `Get` says that in order to know whether to return `Success` or `Failure`, every implementation of `Get` must be able to read determine whether `key` is in `content()`, but assuming an implementation can do that is a contradiction, because `Get` has no reads clause, so Dafny can infer `false` from this.
+The postcondition of `Get` says that in order to know whether to return `Success` or `Failure`, every implementation of `Get` must be able to determine whether `key` is in `content()`, but assuming an implementation can do that is a contradiction, because `Get` has no reads clause, so Dafny can infer `false` from this.
 
 So finally, this is how to specify the class correctly:
 
