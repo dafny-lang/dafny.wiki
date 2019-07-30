@@ -1,5 +1,20 @@
 This page collects some "cautionary tales" where users thought they had proven something, but actually they did not prove anything, because they misunderstood how Dafny works.
 
+
+### Understand Dafny's command line interface
+
+If I have a file `A.dfy` and a file `TopLevel.dfy` which includes `A.dfy`, and I want to verify both of them, I used to just call `dafny TopLevel.dfy`, and let Dafny find `A.dfy` by reading the path given in the `include` in `TopLevel.dfy`. This looked like a very handy way of not having to list all dafny files explicitly on the command line. However, it turns out that dafny only verifies the files you explicitly mention in the command line arguments, and for the included files, it just assumes that all proofs in them hold, without verifying them. So if I modify `A.dfy` in a way which makes some lemma in it not hold any more, and I just run `dafny TopLevel.dfy`, it will look like everything is still fine, even though it isn't.
+
+So one has to make sure that every file to be verified is given as a command line argument to `dafny`.
+
+
+### Specifying external classes
+
+When interfacing with libraries written in C#, we have to write specs for them, but we don't implement them in Dafny.
+If we don't pay close attention to getting the `reads` clauses and `modifies` clauses right, it's easy to make contradictory assumptions, and Dafny will exploit such contradictions whenever a method with a contradictory specification is used, so it's easy to believe to have proved something without actually having proved it.
+There is a [separate wiki page](https://github.com/dafny-lang/dafny/wiki/Modeling-External-State-Correctly) on understanding and preventing this.
+
+
 ### Know your operator precedence and don't trust indentation
 
 Here's simplified example from an actual project which caused some confusion.

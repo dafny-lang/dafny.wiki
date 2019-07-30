@@ -12,11 +12,13 @@ Make sure to check out the Dafny tutorial at https://rise4fun.com/Dafny/tutorial
 ### Best practices
 
 * [Style Guide](https://github.com/dafny-lang/dafny/wiki/Style-Guide)
+* [Cautionary Tales] (https://github.com/dafny-lang/dafny/wiki/Cautionary-Tales)
 
 ### How-tos
 
 * [FAQ](https://github.com/dafny-lang/dafny/wiki/FAQ)
 * [Proving termination by decreasing Repr](https://github.com/dafny-lang/dafny/wiki/Proving-termination-by-decreasing-Repr)
+* [Modeling External State Correctly] (https://github.com/dafny-lang/dafny/wiki/Modeling-External-State-Correctly)
 * [Investigating slow verification performance](https://github.com/dafny-lang/dafny/wiki/Investigating-slow-verification-performance)
 
 ### Development of the Dafny tool
