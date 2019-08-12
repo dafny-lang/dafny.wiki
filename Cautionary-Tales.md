@@ -101,6 +101,39 @@ method test(n: nat) returns (res: Option<nat>)
 And now if we repeat the smoke test of replacing the first `res.Some?` by `res.None?`, the proof doesn't work any more, as expected.
 
 
+### Know your grammar and again, don't trust indentation
 
+Suppose we have some complex machinery in a method, and this machinery only works for even numbers:
 
+```
+datatype Option<T> = None | Some(get: T)
 
+method Machinery(arg: int) 
+    requires arg % 2 == 0
+{
+    // some complex code
+}
+
+method UseMachinery(o: Option<int>) {
+    var a: int;
+    match o
+        case Some(v) => a := v;
+        case None => a := 0;
+    Machinery(a);
+}
+```
+
+The above snippet is verified, so we might think that each call to `UseMachinery` calls `Machinery` exactly once, and that it always passes an even argument to it. 
+However, that's not true, because parsing of `case None` greedily adds as many statements to the `None` branch as possible, so `Machinery(a)` is only invoked in the `None` case.
+To fix this, we have to use curly braces:
+
+```
+method UseMachineryCorrectly(o: Option<int>) {
+    var a: int;
+    match o {
+        case Some(v) => a := v;
+        case None => a := 0;
+    }
+    Machinery(a); // as expected, precondition failure
+}
+```
