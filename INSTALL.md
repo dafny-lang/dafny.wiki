@@ -50,7 +50,7 @@ tell you how to install Dafny so that you can run it from the command line or, o
 
 ## Windows 
 
-To install Dafny on your own machine, download Dafny.zip from the [releases page](https://github.com/Microsoft/dafny/releases) and **save** it to your disk. Then, **before you open or unzip it**, right-click on it and select Properties; at the bottom of the dialog, click the **Unblock** button and then the OK button. Now, open Dafny.zip and copy its contents into a directory on your machine. (You can now delete the Dafny.zip file.)
+To install Dafny on your own machine, download Dafny.zip from the [releases page](https://github.com/dafny-lang/dafny/releases) and **save** it to your disk. Then, **before you open or unzip it**, right-click on it and select Properties; at the bottom of the dialog, click the **Unblock** button and then the OK button. Now, open Dafny.zip and copy its contents into a directory on your machine. (You can now delete the Dafny.zip file.)
 
 Then:
 
@@ -82,7 +82,7 @@ First, install the following external dependencies:
 
 Second, clone source code.
 
--   [Dafny](https://github.com/Microsoft/dafny)
+-   [Dafny](https://github.com/dafny-lang/dafny)
 -   [Boogie](https://github.com/boogie-org/boogie)
 -   [BoogiePartners](https://github.com/boogie-org/boogie-partners)
 -   copy [Coco.exe](http://www.ssw.uni-linz.ac.at/Research/Projects/Coco/) to `\boogiepartners\CocoRdownload`
@@ -100,7 +100,7 @@ Last, follow the conventions:
 
 ## Mac OS X and Linux
 
-Follow the instructions in the [INSTALL.md](https://github.com/Microsoft/dafny/blob/master/INSTALL.md) file in the root directory of the repository.
+Follow the instructions in the [INSTALL.md](https://github.com/dafny-lang/dafny/blob/master/INSTALL.md) file in the root directory of the repository.
 
 ## Compiling to JavaScript and Go, and running the test suite
 
