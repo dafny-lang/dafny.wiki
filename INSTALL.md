@@ -116,7 +116,7 @@ will be disabled and you will get a "unsupported" message from `lit`.
 To set up Dafny to compile to JavaScript (node.js):
 * Install node.js from https://nodejs.org/en/download
 * Make sure `node` and `npm` are on your path
-* Install the bignumber.js package (see https://github.com/MikeMcl/bignumber.js) by running:
+* Install the bignumber.js package (see https://github.com/MikeMcl/bignumber.js) in the Test directory by running:
   `npm install bignumber.js`
 
 To set up Dafny to compile to Go:
