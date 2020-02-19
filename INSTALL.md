@@ -83,7 +83,7 @@ First, install the following external dependencies:
 Second, clone source code.
 
 -   [Dafny](https://github.com/dafny-lang/dafny)
--   [Boogie](https://github.com/boogie-org/boogie)
+-   [Boogie](https://github.com/boogie-org/boogie) (v2.4.2)
 -   [BoogiePartners](https://github.com/boogie-org/boogie-partners)
 -   copy [Coco.exe](http://www.ssw.uni-linz.ac.at/Research/Projects/Coco/) to `\boogiepartners\CocoRdownload`
 
