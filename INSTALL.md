@@ -89,6 +89,7 @@ Second, clone source code.
 
 Third, build the following projects in the following order:
 -   `boogie\Source\Boogie.sln`
+-    make -C Dafny parser
 -   `dafny\Source\Dafny.sln`
 -   `dafny\Source\DafnyExtension.sln` (if you want to run Dafny in the Visual Studio IDE; you don't need this step if you'll only be using Dafny in VS Code, Emacs, or the command line)
 
@@ -142,4 +143,8 @@ verifying program named `MyProgram.dfy` that has a `Main` method), here's how:
     to point to this folder, and Go insists that the path you give is an absolute path
     (including the `C:` on Windows).
   - After setting `GOPATH`, do `go run MyProgram-go/src/MyProgram.go`
-
+* To separately compile and run your program for Java:
+  - If you are compiling dafny from source, make sure the Java runtime library is built:
+       `make -C dafny runtime`
+  - `dafny /compileTarget:java MyProgram.dfy`
+  - `java MyProgram ${DAFNY}/Binaries/DafnyRuntime.jar`
