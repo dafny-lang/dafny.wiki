@@ -2,7 +2,7 @@
 
 *This is an advanced topic.*
 
-We can use the [Axiom Profiler](https://bitbucket.org/viperproject/axiom-profiler/) to debug Dafny performance issues. 
+We can use the [Axiom Profiler](https://github.com/viperproject/axiom-profiler) to debug Dafny performance issues. 
 
 ### 1. Obtaining the Boogie file and performance log
 
@@ -17,7 +17,7 @@ If you want to just create a Boogie file without running verification and withou
     Dafny.exe file.dfy /compile:0 /noVerify /print:file.bpl
  
 ### 2. Running Boogie
-We will now call z3 through Boogie to create the log that we then feed to the AxiomProfiler. Some flags are necessary to be passed to z3. More information at https://bitbucket.org/viperproject/axiom-profiler/src/default/ and https://github.com/microsoft/dafny/issues/229.
+We will now call z3 through Boogie to create the log that we then feed to the AxiomProfiler. Some flags are necessary to be passed to z3. More information at https://github.com/viperproject/axiom-profiler and https://github.com/microsoft/dafny/issues/229.
 
 The parameter `/proc` limits Boogie to the slow (in verification time) method that we detected by inspecting the XML log. Using `/proc` is important for getting more valuable information from the AxiomProfiler.
 
