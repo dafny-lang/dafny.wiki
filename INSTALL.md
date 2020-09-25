@@ -59,7 +59,7 @@ Then:
 
 ## Linux and Mac
 
-Make sure you have [Mono](https://www.mono-project.com/download/stable/). Then save the contents of the Dafny.zip for the appropriate version of your platform. You can now run Dafny from the command line by invoking the script file `dafny`.
+Make sure you have [dotnet](https://dotnet.microsoft.com/download) installed. Then save the contents of the Dafny.zip for the appropriate version of your platform. You can now run Dafny from the command line by invoking the script file `dafny`.
 
 
 Install the source code
@@ -103,26 +103,27 @@ Last, follow the conventions:
 
 Follow the instructions in the [INSTALL.md](https://github.com/dafny-lang/dafny/blob/master/INSTALL.md) file in the root directory of the repository.
 
-## Compiling to JavaScript and Go, and running the test suite
+## Compiling to Java, JavaScript and Go (and perhaps other languages in the future), and running the test suite
 
-By default, Dafny compiles to .NET. If you want to compile to JavaScript, make sure you
-have node.js installed (see below) and then use the `/compileTarget:js` flag. If you want
-to compile to Go, make sure you have Go installed (see below) and then use the
-`/compileTarget:go` flag.
+By default, Dafny compiles to .NET. If you want to compile to other languages, make sure you
+have the appropriate dependencies installed (see below) and then use the `/compileTarget:` flag.
 
-Note, the tests in the `Test/comp` folder run the Dafny compiler to produce code for .NET,
-JavaScript, and Go. If you don't have node.js and Go installed and on your path, these tests
-will be disabled and you will get a "unsupported" message from `lit`.
+Note, the tests in the `Test/comp` folder run the Dafny compiler to produce code for .NET, Java,
+JavaScript, and Go. If you don't have all the dependencies installed, many tests will fail.
 
 To set up Dafny to compile to JavaScript (node.js):
-* Install node.js from https://nodejs.org/en/download
+* Install node.js from https://nodejs.org/en/download (or, on Mac `brew install node`)
 * Make sure `node` and `npm` are on your path
 * Install the bignumber.js package (see https://github.com/MikeMcl/bignumber.js) in the Test directory by running:
-  `npm install bignumber.js`
+  `npm install bignumber`
 
 To set up Dafny to compile to Go:
-* Install Go from https://golang.org/dl
+* Install Go from https://golang.org/dl (or, on Mac, `brew install golang`)
 * Make sure `go` in on your path
+
+To set up Dafny to compile to Java:
+* Install Java from https://www.oracle.com/java/technologies/javase-downloads.html
+* Build the Java runtime library
 
 Dafny's command-line option `/compile:3` verifies, compiles, and runs your program. It works
 with any compilation target. If you want to do some of these steps manually (say, for a
@@ -145,6 +146,6 @@ verifying program named `MyProgram.dfy` that has a `Main` method), here's how:
   - After setting `GOPATH`, do `go run MyProgram-go/src/MyProgram.go`
 * To separately compile and run your program for Java:
   - If you are compiling dafny from source, make sure the Java runtime library is built:
-       `make -C dafny runtime`
+       `make -C ${DAFNY} runtime`
   - `dafny /compileTarget:java MyProgram.dfy`
   - `java MyProgram ${DAFNY}/Binaries/DafnyRuntime.jar`
