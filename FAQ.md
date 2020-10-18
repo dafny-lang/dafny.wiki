@@ -84,7 +84,7 @@ Sometimes, the most natural way of writing down a formula will contain no valid 
 
 ## I get a "call may violate context's modifies clause" error even though I know I am not modifying anything.
 
-This can happen if you allocate a new object or array in one method and then try to use it another. For example, consider the following program 
+This can happen if you allocate a new object or array in one method and then try to use it in another. For example, consider the following program 
 
 ```
 method MakeArray() returns (a: array<int>)
