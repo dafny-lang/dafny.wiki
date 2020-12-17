@@ -115,7 +115,8 @@ To set up Dafny to compile to JavaScript (node.js):
 * Install node.js from https://nodejs.org/en/download (or, on Mac `brew install node`)
 * Make sure `node` and `npm` are on your path
 * Install the bignumber.js package (see https://github.com/MikeMcl/bignumber.js) in the Test directory by running:
-  `npm install bignumber`
+  `npm install bignumber.js`. (Note the `.js` suffix in this package name.) If you want this package available
+  globally on your machine, do `npm install -g bignumber.js`.
 
 To set up Dafny to compile to Go:
 * Install Go from https://golang.org/dl (or, on Mac, `brew install golang`)
@@ -123,7 +124,15 @@ To set up Dafny to compile to Go:
 
 To set up Dafny to compile to Java:
 * Install Java from https://www.oracle.com/java/technologies/javase-downloads.html
-* Build the Java runtime library
+  or install Amazon Corretto from https://docs.aws.amazon.com/corretto/latest/corretto-11-ug/what-is-corretto-11.html
+  (see the platform-specific links on the left of that page)
+* Build the Java runtime library. This is done using [gradle](https://gradle.org/). (To install gradle on
+  a Mac, do `brew install gradle`.) Then, in the `Source/DafnyRuntime/DafnyRuntimeJava` folder, run
+
+  ```
+  gradle build
+  gradle copyJarToBinaries
+  ```
 
 Dafny's command-line option `/compile:3` verifies, compiles, and runs your program. It works
 with any compilation target. If you want to do some of these steps manually (say, for a
