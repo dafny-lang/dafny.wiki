@@ -1,5 +1,13 @@
 
-Try Dafny Online
+This page has instructions for installing Dafny:
+
+* [Using Dafny online (no installation)](#sec-online)
+* Installing a binary build ([Windows](#sec-bin-win), Linux, or Mac)
+* Installing and building from source (Windows, Linux, or Mac)
+* Installing the tools necessary to compile to other languages (e.g., Java, JavaScript, Go)
+* Installing the tools necessary to build the reference manual
+
+Try Dafny Online {#sec-online}
 ================
 
 The easiest way to get started with Dafny is to use [rise4fun](http://rise4fun.com/dafny), where you can write and verify Dafny programs without having install anything. On rise4fun, you will also find the [online Dafny tutorial](http://rise4fun.com/Dafny/tutorial/guide).
@@ -20,7 +28,7 @@ Get Started with Visual Studio Code
 
 
 Install in another an IDE
-==============
+=========================
 
 Dafny offers several IDE integrations for interactive verification.
 
@@ -46,9 +54,12 @@ Install the binaries
 ====================
 
 Note, if you install Dafny via VS Code using the steps above, you're done. The following instructions
-tell you how to install Dafny so that you can run it from the command line or, on Windows, Visual Studio.
+tell you how to install Dafny so that you can run it from the command line, in other operating systems, or, on Windows, Visual Studio.
 
-## Windows 
+If you wish to compile to target languages other than .NET, see the instructions in a subsequent section to
+install the correct dependencies for the desired language.
+
+## Windows {#sec-bin-win}
 
 To install Dafny on your own machine, download Dafny.zip from the [releases page](https://github.com/dafny-lang/dafny/releases) and **save** it to your disk. Then, **before you open or unzip it**, right-click on it and select Properties; at the bottom of the dialog, click the **Unblock** button and then the OK button. Now, open Dafny.zip and copy its contents into a directory on your machine. (You can now delete the Dafny.zip file.)
 
@@ -57,13 +68,34 @@ Then:
 -   To run Dafny from the command line, simply run Dafny.exe.
 -   To install Dafny for use inside Visual Studio, double-click on `DafnyLanguageService.vsix` to run the installer. You may first need to uninstall the old version of the extension from within Visual Studio (Tools ==\> Extensions and Updates). Then, whenever you open a file with the extension .dfy in Visual Studio, the Dafny mode will kick in. (If you don't intend to run Dafny from the command line, you can delete the directory into which you copied the contents of Dafny.zip.)
 
-## Linux and Mac
+## Linux {#sec-bin-linux}
 
-Make sure you have [dotnet](https://dotnet.microsoft.com/download) installed. Then save the contents of the Dafny.zip for the appropriate version of your platform. You can now run Dafny from the command line by invoking the script file `dafny`.
+To install a binary installation of dafny on Linux (e.g., Ubuntu), do the following:
+* Install .NET core v3.1. Use the installer from this link: `https://docs.microsoft.com/dotnet/core/install/linux`
+* Install the Linux binary version of Dafny, from `https://github.com/dafny-lang/dafny/releases/latest`
+
+Within the unzipped Linux distribution, the dafny executable is `dafny/dafny`
+
+Also
+* If you want to use the Java compiler, install the Java SDK, at least Java 8, e.g. with `sudo apt install openjdk-8-jdk`
+* If you want to use the JavaScript compiler, install Java script, e.g. using `apt install nodejs npm` and `npm install bignumber.js`
+* If you want to use the Go compiler, install Go, e.g., using `sudo apt install golang`
+
+## Mac {#sec-bin-mac}
+
+To install a binary installation of dafny on Mac OS, do the following:
+* Install .NET core. Use the installer from this link: `https://dotnet.microsoft.com/download/dotnet-core/thank-you/sdk-3.1.405-macos-x64-installer`
+
+* Install the Mac binary version of Dafny, from https://github.com/dafny-lang/dafny/releases/latest
+
+Alternatively, you can use [Homebrew](https://brew.sh) to install Dafny:
+       `brew install dafny`
+though this version can lag the release on the dafny github releases page
+
+Within the unzipped Mac distribution, the dafny executable is `dafny/dafny`
 
 
-Install the source code
-=======================
+# Building (and developing) from source code
 
 If you want access to the very latest Dafny developments or you want to extend Dafny yourself, get the source code, as explained here.
 
@@ -80,30 +112,19 @@ First, install the following external dependencies:
     -   second, install [pip](http://pip.readthedocs.org/en/stable/installing/)
     -   last, run "pip install lit" and "pip install OutputCheck"
 
-Second, clone source code.
+Second, clone the Dafny source code.
 
--   [Dafny](https://github.com/dafny-lang/dafny)
--   [Boogie](https://github.com/boogie-org/boogie) (v2.4.2)
--   [BoogiePartners](https://github.com/boogie-org/boogie-partners)
--   copy [Coco.exe](http://www.ssw.uni-linz.ac.at/Research/Projects/Coco/) to `\boogiepartners\CocoRdownload`
+   `git clone https://github.com/dafny-lang/dafny`
 
-Third, build the following projects in the following order:
--   `boogie\Source\Boogie.sln`
--    make -C Dafny parser
--   `dafny\Source\Dafny.sln`
--   `dafny\Source\DafnyExtension.sln` (if you want to run Dafny in the Visual Studio IDE; you don't need this step if you'll only be using Dafny in VS Code, Emacs, or the command line)
+Third, build the Dafny project:
+   `dotnet build dafny\Source\Dafny.sln`
 
-Last, follow the conventions:
-
--   Visual Studio
-    -   Set "General:Tab" to "2 2"
-    -   For `"C#:Formatting:NewLines` Turn everything off except the first option.
 
 ## Mac OS X and Linux
 
 Follow the instructions in the [INSTALL.md](https://github.com/dafny-lang/dafny/blob/master/INSTALL.md) file in the root directory of the repository.
 
-## Compiling to Java, JavaScript and Go (and perhaps other languages in the future), and running the test suite
+# Compiling to Java, JavaScript and Go (and perhaps other languages in the future), and running the test suite
 
 By default, Dafny compiles to .NET. If you want to compile to other languages, make sure you
 have the appropriate dependencies installed (see below) and then use the `/compileTarget:` flag.
@@ -134,6 +155,19 @@ To set up Dafny to compile to Java:
   gradle copyJarToBinaries
   ```
 
+# Compiling to various languages {#sec-compile}
+
+Also
+* If you want to use the Java compiler, install the Java SDK, at least Java 8, e.g. from `https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html`
+   * Also, in working from a source build, build the Dafny runtime library for Java: `make runtime`; this needs [gradle](https://gradle.org/) or, on a Mac, `brew install gradle`
+* If you want to use the JavaScript compiler, install Java script, using for example
+   * Linux: 
+   * Mac: `brew install node` and `npm install bignumber.js`
+* If you want to use the Go compiler, install Go, using for example
+   * Linux: https://golang.org/dl and be sure `go` is on your path
+   * Mac: `brew install golang`
+
+
 Dafny's command-line option `/compile:3` verifies, compiles, and runs your program. It works
 with any compilation target. If you want to do some of these steps manually (say, for a
 verifying program named `MyProgram.dfy` that has a `Main` method), here's how:
@@ -158,3 +192,18 @@ verifying program named `MyProgram.dfy` that has a `Main` method), here's how:
        `make -C ${DAFNY} runtime`
   - `dafny /compileTarget:java MyProgram.dfy`
   - `java MyProgram ${DAFNY}/Binaries/DafnyRuntime.jar`
+
+
+# Building the reference manual {#sec-refman}
+
+The reference manual is only buildable on Linux or Mac and requires some tools to be installed
+
+On Mac:
+* brew install basictex panda
+* ... tex packages ...
+
+On Linux:
+* ???
+* ???
+
+Then, in the top-level directory of the source distribution: `make refman`
