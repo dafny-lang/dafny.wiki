@@ -76,7 +76,8 @@ Within the unzipped Linux distribution, the dafny executable is `dafny/dafny`
 ## Mac (Binary)
 
 To install a binary installation of dafny on Mac OS, do the following:
-* Install .NET core. Use the installer from this link: `https://dotnet.microsoft.com/download/dotnet-core/thank-you/sdk-3.1.405-macos-x64-installer`
+* Install .NET: `brew install dotnet`
+* Install .NET core 3.1. Use the installer from this link: `https://dotnet.microsoft.com/download/dotnet-core/thank-you/sdk-3.1.405-macos-x64-installer`
 * Install the Mac binary version of Dafny, from https://github.com/dafny-lang/dafny/releases/latest
 * Unzip the downloaded file in a (empty) location of your choice
 
@@ -157,10 +158,11 @@ The tests take a while, depending on your machine, but emit progress output.
 ## Mac (Source)
 
 0. Dependencies:
-  a. [Install .NET](https://dotnet.microsoft.com/download)
-  b. Install python (use `brew install python3 python3-pip`, or see https://www.python.org/downloads/)
-  c. (Optional) Install java (possibly use `brew install java`)
-  d. (Optional) Install gradle (possibly use `brew install gradle`)
+   * Install .NET: `brew install dotnet`
+   * Install .NET core 3.1. Use the installer from this link: `https://dotnet.microsoft.com/download/dotnet-core/thank-you/sdk-3.1.405-macos-x64-installer`
+   * Install python (use `brew install python3 python3-pip`, or see https://www.python.org/downloads/)
+   * (Optional) Install java (possibly use `brew install java`)
+   * (Optional) Install gradle (possibly use `brew install gradle`)
 
 1. Create an empty base directory
 
