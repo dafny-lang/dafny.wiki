@@ -1,13 +1,13 @@
 
 This page has instructions for installing Dafny:
 
-* [Using Dafny online (no installation)](#sec-online)
-* Installing a binary build ([Windows](#sec-bin-win), Linux, or Mac)
+* [Using Dafny online (no installation)](#Try-Dafny-Online)
+* Installing a binary build ([Windows](#sec-bin-win), Linux(#Linux), or Mac)
 * Installing and building from source (Windows, Linux, or Mac)
 * Installing the tools necessary to compile to other languages (e.g., Java, JavaScript, Go)
 * Installing the tools necessary to build the reference manual
 
-Try Dafny Online {#sec-online}
+Try Dafny Online
 ================
 
 The easiest way to get started with Dafny is to use [rise4fun](http://rise4fun.com/dafny), where you can write and verify Dafny programs without having install anything. On rise4fun, you will also find the [online Dafny tutorial](http://rise4fun.com/Dafny/tutorial/guide).
@@ -59,7 +59,7 @@ tell you how to install Dafny so that you can run it from the command line, in o
 If you wish to compile to target languages other than .NET, see the instructions in a subsequent section to
 install the correct dependencies for the desired language.
 
-## Windows {#sec-bin-win}
+## Windows [[sec-wbin-win]]
 
 To install Dafny on your own machine, download Dafny.zip from the [releases page](https://github.com/dafny-lang/dafny/releases) and **save** it to your disk. Then, **before you open or unzip it**, right-click on it and select Properties; at the bottom of the dialog, click the **Unblock** button and then the OK button. Now, open Dafny.zip and copy its contents into a directory on your machine. (You can now delete the Dafny.zip file.)
 
@@ -68,7 +68,7 @@ Then:
 -   To run Dafny from the command line, simply run Dafny.exe.
 -   To install Dafny for use inside Visual Studio, double-click on `DafnyLanguageService.vsix` to run the installer. You may first need to uninstall the old version of the extension from within Visual Studio (Tools ==\> Extensions and Updates). Then, whenever you open a file with the extension .dfy in Visual Studio, the Dafny mode will kick in. (If you don't intend to run Dafny from the command line, you can delete the directory into which you copied the contents of Dafny.zip.)
 
-## Linux {#sec-bin-linux}
+## Linux [[sec-bin-linux]]
 
 To install a binary installation of dafny on Linux (e.g., Ubuntu), do the following:
 * Install .NET core v3.1. Use the installer from this link: `https://docs.microsoft.com/dotnet/core/install/linux`
@@ -147,15 +147,8 @@ To set up Dafny to compile to Java:
 * Install Java from https://www.oracle.com/java/technologies/javase-downloads.html
   or install Amazon Corretto from https://docs.aws.amazon.com/corretto/latest/corretto-11-ug/what-is-corretto-11.html
   (see the platform-specific links on the left of that page)
-* Build the Java runtime library. This is done using [gradle](https://gradle.org/). (To install gradle on
-  a Mac, do `brew install gradle`.) Then, in the `Source/DafnyRuntime/DafnyRuntimeJava` folder, run
 
-  ```
-  gradle build
-  gradle copyJarToBinaries
-  ```
-
-# Compiling to various languages {#sec-compile}
+# Compiling to various languages [[sec-compile]]
 
 Also
 * If you want to use the Java compiler, install the Java SDK, at least Java 8, e.g. from `https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html`
