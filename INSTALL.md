@@ -2,11 +2,11 @@
 This page has instructions for installing Dafny:
 
 * [Using Dafny online (no installation)](#Try-Dafny-Online)
-* Using IDEs: [Emacs](Emacs)
-* Installing a binary build ([Windows](windows-binary), [Linux](linux-binary), or [Mac](Mac-binary))
-* Installing and building from source ([Windows](windows-source), [Linux](linux-source), or [Mac](Mac-source)
-* [Installing the tools necessary to compile to other languages](compiling-daffy)
-* [Installing the tools necessary to build the reference manual](building-the-reference-manual)
+* Using IDEs: [Emacs](#Emacs)
+* Installing a binary build ([Windows](#windows-binary), [Linux](#linux-binary), or [Mac](#Mac-binary))
+* Installing and building from source ([Windows](#windows-source), [Linux](#linux-source), or [Mac](#Mac-source)
+* [Installing the tools necessary to compile to other languages](#compiling-daffy)
+* [Installing the tools necessary to build the reference manual](#building-the-reference-manual)
 
 Try Dafny Online
 ================
