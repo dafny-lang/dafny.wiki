@@ -118,9 +118,9 @@ Third, build the Dafny project:
 ## Linux (Source)
 
 0. Dependencies:
-  a. Install .NET Core 3.1 as described above
-  b. Install python3: e.g., `sudo apt install python3 python3-pip`
-  c. If you intend to compile to Java, install Java and gradle
+   * Install .NET Core 3.1 as described above
+   * Install python3: e.g., `sudo apt install python3 python3-pip`
+   * If you intend to compile to Java, install Java and gradle
 
 1. Create an empty base directory
 
