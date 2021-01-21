@@ -182,6 +182,7 @@ The tests take a while, depending on your machine, but emit progress output.
 
 3. Download and unpack Z3 (Dafny looks for `z3` in Binaries/z3/bin/) version 4.8.5 (note, this is not the latest version of Z3). You can use
 
+       brew install wget
        make -C BASE_DIRECTORY/dafny z3-mac
 
 or
