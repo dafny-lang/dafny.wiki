@@ -2,10 +2,10 @@
 This page has instructions for installing Dafny:
 
 * [Using Dafny online (no installation)](#Try-Dafny-Online)
-* Using IDEs: [Emacs](#Emacs)
+* Using IDEs: [VSCode](#Visual-studio-code), [Emacs](#Emacs)
 * Installing a binary build ([Windows](#windows-binary), [Linux](#linux-binary), or [Mac](#Mac-binary))
-* Installing and building from source ([Windows](#windows-source), [Linux](#linux-source), or [Mac](#Mac-source)
-* [Installing the tools necessary to compile to other languages](#compiling-daffy)
+* Installing and building from source ([Windows](#windows-source), [Linux](#linux-source), or [Mac](#Mac-source))
+* [Installing the tools necessary to compile to other languages](#compiling-dafny)
 * [Installing the tools necessary to build the reference manual](#building-the-reference-manual)
 
 Try Dafny Online
@@ -17,8 +17,8 @@ You'll get a much better Dafny experience from the Dafny IDEs, since they contin
 the background. For most users, we recommend using Dafny with VS Code, which has an easy installation, as
 explained next:
 
-Get Started with Visual Studio Code
-===================================
+Visual Studio Code
+==================
 0. Install [Visual Studio Code](https://code.visualstudio.com/)
 1. If you are on a Mac or Linux, [install Mono](https://www.mono-project.com/download/stable/).  
   We recommend to get the newest version directly from the Mono Project.
@@ -116,6 +116,41 @@ Third, build the Dafny project:
    `dotnet build dafny\Source\Dafny.sln`
 
 ## Linux (Source)
+
+0. Dependencies:
+  a. Install .NET Core 3.1 as described above
+  b. Install python3: e.g., `sudo apt install python3 python3-pip`
+
+1. Create an empty base directory
+
+       mkdir BASE-DIRECTORY
+       cd BASE-DIRECTORY
+
+2. Download and build Dafny:
+
+       cd BASE-DIRECTORY
+       git clone https://github.com/dafny-lang/dafny.git --recurse-submodules
+       cd dafny
+       make exe
+       pip3 install pre-commit
+       pre-commit install
+       ## If java is installed (also needs gradle)
+       make runtime
+
+3. Install Z3 version 4.8.5 (not the most recent version of Z3)
+       make -C BASE-DIRECTORY z3-ubuntu
+
+   OR
+
+       cd BASE-DIRECTORY
+       wget https://github.com/Z3Prover/z3/releases/download/Z3-4.8.5/z3-4.8.5-x64-ubuntu-16.04.zip
+       unzip z3-4.8.5-x64-ubuntu-16.04.zip
+       mv z3-4.8.5-x64-ubuntu-16.04 dafny/Binaries/z3
+
+4. Run Dafny using the `dafny` shell script in the Scripts directory:
+       BASE_DIRECTORY/dafny/Scripts/dafny
+
+
 ## Mac (Source)
 
 0. Dependencies:
