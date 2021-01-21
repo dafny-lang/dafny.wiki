@@ -2,10 +2,11 @@
 This page has instructions for installing Dafny:
 
 * [Using Dafny online (no installation)](#Try-Dafny-Online)
-* Installing a binary build ([Windows](#sec-bin-win), [Linux](#Linux), or [Mac](#Mac))
-* Installing and building from source (Windows, Linux, or Mac)
-* Installing the tools necessary to compile to other languages (e.g., Java, JavaScript, Go)
-* Installing the tools necessary to build the reference manual
+* Using IDEs: [Emacs](Emacs)
+* Installing a binary build ([Windows](windows-binary), [Linux](linux-binary), or [Mac](Mac-binary))
+* Installing and building from source ([Windows](windows-source), [Linux](linux-source), or [Mac](Mac-source)
+* [Installing the tools necessary to compile to other languages](compiling-daffy)
+* [Installing the tools necessary to build the reference manual](building-the-reference-manual)
 
 Try Dafny Online
 ================
@@ -59,7 +60,7 @@ tell you how to install Dafny so that you can run it from the command line, in o
 If you wish to compile to target languages other than .NET, see the instructions in a subsequent section to
 install the correct dependencies for the desired language.
 
-## Windows [[sec-wbin-win]]
+## Windows (Binary)
 
 To install Dafny on your own machine, download Dafny.zip from the [releases page](https://github.com/dafny-lang/dafny/releases) and **save** it to your disk. Then, **before you open or unzip it**, right-click on it and select Properties; at the bottom of the dialog, click the **Unblock** button and then the OK button. Now, open Dafny.zip and copy its contents into a directory on your machine. (You can now delete the Dafny.zip file.)
 
@@ -68,7 +69,7 @@ Then:
 -   To run Dafny from the command line, simply run Dafny.exe.
 -   To install Dafny for use inside Visual Studio, double-click on `DafnyLanguageService.vsix` to run the installer. You may first need to uninstall the old version of the extension from within Visual Studio (Tools ==\> Extensions and Updates). Then, whenever you open a file with the extension .dfy in Visual Studio, the Dafny mode will kick in. (If you don't intend to run Dafny from the command line, you can delete the directory into which you copied the contents of Dafny.zip.)
 
-## Linux [[sec-bin-linux]]
+## Linux (Binary)
 
 To install a binary installation of dafny on Linux (e.g., Ubuntu), do the following:
 * Install .NET core v3.1. Use the installer from this link: `https://docs.microsoft.com/dotnet/core/install/linux`
@@ -76,12 +77,7 @@ To install a binary installation of dafny on Linux (e.g., Ubuntu), do the follow
 
 Within the unzipped Linux distribution, the dafny executable is `dafny/dafny`
 
-Also
-* If you want to use the Java compiler, install the Java SDK, at least Java 8, e.g. with `sudo apt install openjdk-8-jdk`
-* If you want to use the JavaScript compiler, install Java script, e.g. using `apt install nodejs npm` and `npm install bignumber.js`
-* If you want to use the Go compiler, install Go, e.g., using `sudo apt install golang`
-
-## Mac {#sec-bin-mac}
+## Mac (Binary)
 
 To install a binary installation of dafny on Mac OS, do the following:
 * Install .NET core. Use the installer from this link: `https://dotnet.microsoft.com/download/dotnet-core/thank-you/sdk-3.1.405-macos-x64-installer`
@@ -99,7 +95,7 @@ Within the unzipped Mac distribution, the dafny executable is `dafny/dafny`
 
 If you want access to the very latest Dafny developments or you want to extend Dafny yourself, get the source code, as explained here.
 
-## Windows
+## Windows (Source)
 
 First, install the following external dependencies:
 
@@ -119,12 +115,49 @@ Second, clone the Dafny source code.
 Third, build the Dafny project:
    `dotnet build dafny\Source\Dafny.sln`
 
+## Linux (Source)
+## Mac (Source)
 
-## Mac OS X and Linux
+0. Dependencies:
+  a. [Install .NET](https://dotnet.microsoft.com/download)
+  b. Install python (use `brew install python3`, or see https://www.python.org/downloads/)
+  c. Install pip (above `brew` command will install it, or see https://pip.readthedocs.io/en/stable/installing/)
+  d. (Optional) Install java (possibly use `brew cask install java` and then `java -version`)
+  e. (Optional) Install go:  `brew install golang`
+  f. (Optional) Install Javascript: `brew install node` and `npm install bignumber`
 
-Follow the instructions in the [INSTALL.md](https://github.com/dafny-lang/dafny/blob/master/INSTALL.md) file in the root directory of the repository.
+1. Create an empty base directory
 
-# Compiling to Java, JavaScript and Go (and perhaps other languages in the future), and running the test suite
+       mkdir BASE-DIRECTORY
+       cd BASE-DIRECTORY
+
+2. Download and build Dafny:
+
+       cd BASE-DIRECTORY
+       git clone https://github.com/dafny-lang/dafny.git --recurse-submodules
+       cd dafny
+       make exe
+       brew install pre-commit
+       pre-commit install
+       ## If java is installed:
+       make runtime
+
+3. Download and unpack Z3 (Dafny looks for `z3` in Binaries/z3/bin/) version 4.8.5 (note, this is not the latest version of Z3). You can use
+
+       make -C BASE_DIRECTORY/dafny z3-mac
+
+or
+
+       cd BASE-DIRECTORY
+       wget https://github.com/Z3Prover/z3/releases/download/Z3-4.8.5/z3-4.8.5-x64-osx-10.14.2.zip
+       unzip z3-4.8.5-x64-osx-10.14.2.zip
+       mv z3-4.8.5-x64-osx-10.14.2 dafny/Binaries/z3
+
+4. Run Dafny using the `dafny` shell script in the Binaries directory:
+       BASE_DIRECTORY/dafny/Binaries/dafny
+
+
+# Compiling Dafny
 
 By default, Dafny compiles to .NET. If you want to compile to other languages, make sure you
 have the appropriate dependencies installed (see below) and then use the `/compileTarget:` flag.
@@ -133,7 +166,7 @@ Note, the tests in the `Test/comp` folder run the Dafny compiler to produce code
 JavaScript, and Go. If you don't have all the dependencies installed, many tests will fail.
 
 To set up Dafny to compile to JavaScript (node.js):
-* Install node.js from https://nodejs.org/en/download (or, on Mac `brew install node`)
+* Install node.js from https://nodejs.org/en/download (or, on Mac, `brew install node`)
 * Make sure `node` and `npm` are on your path
 * Install the bignumber.js package (see https://github.com/MikeMcl/bignumber.js) in the Test directory by running:
   `npm install bignumber.js`. (Note the `.js` suffix in this package name.) If you want this package available
@@ -141,24 +174,13 @@ To set up Dafny to compile to JavaScript (node.js):
 
 To set up Dafny to compile to Go:
 * Install Go from https://golang.org/dl (or, on Mac, `brew install golang`)
-* Make sure `go` in on your path
+* Make sure `go` is on your path
 
 To set up Dafny to compile to Java:
-* Install Java from https://www.oracle.com/java/technologies/javase-downloads.html
+* Install Java (at least Java 8) from https://www.oracle.com/java/technologies/javase-downloads.html
   or install Amazon Corretto from https://docs.aws.amazon.com/corretto/latest/corretto-11-ug/what-is-corretto-11.html
   (see the platform-specific links on the left of that page)
-
-# Compiling to various languages [[sec-compile]]
-
-Also
-* If you want to use the Java compiler, install the Java SDK, at least Java 8, e.g. from `https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html`
    * Also, in working from a source build, build the Dafny runtime library for Java: `make runtime`; this needs [gradle](https://gradle.org/) or, on a Mac, `brew install gradle`
-* If you want to use the JavaScript compiler, install Java script, using for example
-   * Linux: 
-   * Mac: `brew install node` and `npm install bignumber.js`
-* If you want to use the Go compiler, install Go, using for example
-   * Linux: https://golang.org/dl and be sure `go` is on your path
-   * Mac: `brew install golang`
 
 
 Dafny's command-line option `/compile:3` verifies, compiles, and runs your program. It works
@@ -187,7 +209,7 @@ verifying program named `MyProgram.dfy` that has a `Main` method), here's how:
   - `java MyProgram ${DAFNY}/Binaries/DafnyRuntime.jar`
 
 
-# Building the reference manual {#sec-refman}
+# Building the reference manual
 
 The reference manual is only buildable on Linux or Mac and requires some tools to be installed
 
