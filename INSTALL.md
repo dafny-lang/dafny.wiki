@@ -2,7 +2,7 @@
 This page has instructions for installing Dafny:
 
 * [Using Dafny online (no installation)](#Try-Dafny-Online)
-* Installing a binary build ([Windows](#sec-bin-win), Linux(#Linux), or Mac)
+* Installing a binary build ([Windows](#sec-bin-win), [Linux](#Linux), or [Mac](#Mac))
 * Installing and building from source (Windows, Linux, or Mac)
 * Installing the tools necessary to compile to other languages (e.g., Java, JavaScript, Go)
 * Installing the tools necessary to build the reference manual
