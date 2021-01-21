@@ -17,25 +17,17 @@ You'll get a much better Dafny experience from the Dafny IDEs, since they contin
 the background. For most users, we recommend using Dafny with VS Code, which has an easy installation, as
 explained next:
 
-Visual Studio Code
-==================
+Using an IDE
+============
+
+## Visual Studio Code
+
 0. Install [Visual Studio Code](https://code.visualstudio.com/)
-1. If you are on a Mac or Linux, [install Mono](https://www.mono-project.com/download/stable/).  
-  We recommend to get the newest version directly from the Mono Project.
+1. If you are on a Mac or Linux, install dotnet core 3.1, as described under those platforms below.  
 2. In Visual Studio Code, press `Ctrl+P` (or `⌘P` on a Mac), and enter `ext install correctnessLab.dafny-vscode`.
 3. If you open a `.dfy` file, Dafny VSCode offers to download and install the latest Dafny: 
   ![Dafny Installation](https://raw.githubusercontent.com/DafnyVSCode/Dafny-VSCode/develop/installation.gif)
 
-
-
-Install in another an IDE
-=========================
-
-Dafny offers several IDE integrations for interactive verification.
-
-- **[Visual Studio Code](#get-started-with-visual-studio-code)** (cross-platform)
-- **[Emacs](#emacs)** (cross-platform)
-- **Visual Studio** (Windows only): see [Windows installation instructions below](#windows)
 
 ## Emacs
 
@@ -54,19 +46,23 @@ Do look at the README, though! It's full of useful tips.
 Install the binaries
 ====================
 
-Note, if you install Dafny via VS Code using the steps above, you're done. The following instructions
-tell you how to install Dafny so that you can run it from the command line, in other operating systems, or, on Windows, Visual Studio.
+The following instructions
+tell you how to install Dafny so that you can run it from various operating systems or as a command-line tool.
 
 If you wish to compile to target languages other than .NET, see the instructions in a subsequent section to
 install the correct dependencies for the desired language.
 
 ## Windows (Binary)
 
-To install Dafny on your own machine, download the windows zip file from the [releases page](https://github.com/dafny-lang/dafny/releases/latest) and **save** it to your disk. Then, **before you open or unzip it**, right-click on it and select Properties; at the bottom of the dialog, click the **Unblock** button and then the OK button. Now, open the zip file and copy its contents into a directory on your machine. (You can now delete the zip file.)
+To install Dafny on your own machine, 
+
+* download the windows zip file from the [releases page](https://github.com/dafny-lang/dafny/releases/latest) and **save** it to your disk. 
+* Then, **before you open or unzip it**, right-click on it and select Properties; at the bottom of the dialog, click the **Unblock** button and then the OK button. 
+* Now, open the zip file and copy its contents into a directory on your machine. (You can now delete the zip file.)
 
 Then:
 
--   To run Dafny from the command line, simply run Dafny.exe.
+-   To run Dafny from the command line, simply run `Dafny.exe`.
 
 ## Linux (Binary)
 
@@ -139,7 +135,8 @@ Third, build the Dafny project:
        make runtime
 
 3. Install Z3 version 4.8.5 (not the most recent version of Z3)
-       make -C BASE-DIRECTORY z3-ubuntu
+       
+       `make -C BASE-DIRECTORY z3-ubuntu`
 
    OR
 
@@ -151,14 +148,19 @@ Third, build the Dafny project:
 4. Run Dafny using the `dafny` shell script in the Scripts directory:
        BASE_DIRECTORY/dafny/Scripts/dafny
 
+5. (Optional -- for testing) The Dafny test infrastructure uses a python tool 'lit'. Install it as follows:
+   * run `pip install lit OutputCheck` or, if using python3, `pip3 install lit OutputCheck`
+   * You may need to add the installation directory to your PATH
+   * To execute the tests: `cd BASE_DIRECTORY/dafny/Test; lit .`
+The tests take a while, depending on your machine, but emit progress output.
 
 ## Mac (Source)
 
 0. Dependencies:
   a. [Install .NET](https://dotnet.microsoft.com/download)
   b. Install python (use `brew install python3 python3-pip`, or see https://www.python.org/downloads/)
-  c. (Optional) Install java (possibly use `brew cask install java`)
-  c. (Optional) Install gradle (possibly use `brew cask install gradle`)
+  c. (Optional) Install java (possibly use `brew install java`)
+  d. (Optional) Install gradle (possibly use `brew install gradle`)
 
 1. Create an empty base directory
 
@@ -190,6 +192,11 @@ or
 4. Run Dafny using the `dafny` shell script in the Binaries directory:
        BASE_DIRECTORY/dafny/Binaries/dafny
 
+5. (Optional -- for testing) The Dafny test infrastructure uses a python tool 'lit'. Install it as follows:
+   * run `pip install lit OutputCheck` or, if using python3, `pip3 install lit OutputCheck`
+   * You may need to add the installation directory to your PATH
+   * To execute the tests: `cd BASE_DIRECTORY/dafny/Test; lit .`
+The tests take a while, depending on your machine, but emit progress output.
 
 # Compiling Dafny
 
@@ -200,14 +207,13 @@ Note, the tests in the `Test/comp` folder run the Dafny compiler to produce code
 JavaScript, and Go. If you don't have all the dependencies installed, many tests will fail.
 
 To set up Dafny to compile to JavaScript (node.js):
-* Install node.js from https://nodejs.org/en/download (or, on Mac, `brew install node`)
+* Install node.js from [https://nodejs.org/en/download](#https://nodejs.org/en/download) (or, on Mac, `brew install node`)
 * Make sure `node` and `npm` are on your path
 * Install the bignumber.js package (see https://github.com/MikeMcl/bignumber.js) in the Test directory by running:
-  `npm install bignumber.js`. (Note the `.js` suffix in this package name.) If you want this package available
-  globally on your machine, do `npm install -g bignumber.js`.
+  `npm install -g bignumber.js`. (Note the `.js` suffix in this package name.)
 
 To set up Dafny to compile to Go:
-* Install Go from https://golang.org/dl (or, on Mac, `brew install golang`)
+* Install Go from [https://golang.org/dl](https://golang.org/dl) (or, on Mac, `brew install golang`)
 * Make sure `go` is on your path
 
 To set up Dafny to compile to Java:
