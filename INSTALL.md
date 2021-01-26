@@ -56,6 +56,7 @@ install the correct dependencies for the desired language.
 
 To install Dafny on your own machine, 
 
+* Install (if not already present) .NET Core 5.0: `https://dotnet.microsoft.com/download/dotnet/5.0`
 * download the windows zip file from the [releases page](https://github.com/dafny-lang/dafny/releases/latest) and **save** it to your disk. 
 * Then, **before you open or unzip it**, right-click on it and select Properties; at the bottom of the dialog, click the **Unblock** button and then the OK button. 
 * Now, open the zip file and copy its contents into a directory on your machine. (You can now delete the zip file.)
@@ -68,6 +69,7 @@ Then:
 
 To install a binary installation of dafny on Linux (e.g., Ubuntu), do the following:
 * Install .NET core v5.0. See: `https://docs.microsoft.com/dotnet/core/install/linux`
+* [.NET 3.1 is not needed to run the binary release]
 * Install the Linux binary version of Dafny, from `https://github.com/dafny-lang/dafny/releases/latest`
 * Unzip the downloaded file in a (empty) location of your choice
 
@@ -76,9 +78,9 @@ Within the unzipped Linux distribution, the dafny executable is `dafny/dafny`
 ## Mac (Binary)
 
 To install a binary installation of dafny on Mac OS, do the following:
-* Install .NET: `brew install dotnet-sdk`
-* Install .NET core 5.0. Use the installer from this link: `https://dotnet.microsoft.com/download/dotnet-core/thank-you/sdk-3.1.405-macos-x64-installer`
-* Install the Mac binary version of Dafny, from https://github.com/dafny-lang/dafny/releases/latest
+* Install .NET 5.0: `brew install dotnet-sdk` or from `https://docs.microsoft.com/dotnet/core/install/linux`
+* [.NET 3.1 is not needed to run the binary release]
+* Install the Mac binary version of Dafny, from `https://github.com/dafny-lang/dafny/releases/latest`
 * Unzip the downloaded file in a (empty) location of your choice
 
 Alternatively, you can use [Homebrew](https://brew.sh) to install Dafny:
@@ -115,14 +117,14 @@ Third, build the Dafny project:
 ## Linux (Source)
 
 0. Dependencies:
-   * Install .NET Core 3.1 as described above
+   * Install .NET Core 5.0 as described above
+   * Also install .NET 3.1: https://dotnet.microsoft.com/download/dotnet-core/3.1
    * Install python3: e.g., `sudo apt install python3 python3-pip`
    * If you intend to compile to Java, install Java and gradle
 
 1. Create an empty base directory
 
        mkdir BASE-DIRECTORY
-       cd BASE-DIRECTORY
 
 2. Download and build Dafny:
 
@@ -158,7 +160,7 @@ The tests take a while, depending on your machine, but emit progress output.
 ## Mac (Source)
 
 0. Dependencies:
-   * Install .NET: `brew install dotnet`
+   * Install .NET (5.0): `brew install dotnet`
    * Install .NET core 3.1. Use the installer from this link: `https://dotnet.microsoft.com/download/dotnet-core/thank-you/sdk-3.1.405-macos-x64-installer`
    * [python3 and pip3 are needed but they are likely already part of the Mac installation]
    * (Optional) Install java (possibly use `brew install openjdk@8`)
@@ -167,16 +169,15 @@ The tests take a while, depending on your machine, but emit progress output.
 1. Create an empty base directory
 
        mkdir BASE-DIRECTORY
-       cd BASE-DIRECTORY
 
 2. Download and build Dafny:
 
        cd BASE-DIRECTORY
        git clone https://github.com/dafny-lang/dafny.git --recurse-submodules
        cd dafny
-       make exe
        brew install pre-commit
        pre-commit install
+       make exe
        ## If java support is desired:
        make runtime
 
@@ -192,8 +193,8 @@ or
        unzip z3-4.8.5-x64-osx-10.14.2.zip
        mv z3-4.8.5-x64-osx-10.14.2 dafny/Binaries/z3
 
-4. Run Dafny using the `dafny` shell script in the Binaries directory:
-       BASE_DIRECTORY/dafny/Binaries/dafny
+4. Run Dafny using the `dafny` shell script in the Scripts directory:
+       BASE_DIRECTORY/dafny/Scripts/dafny
 
 5. (Optional -- for testing) The Dafny test infrastructure uses a python tool 'lit'. Install it as follows:
    * run `pip install lit OutputCheck` or, if using python3, `pip3 install lit OutputCheck`
