@@ -5,7 +5,7 @@ This page has instructions for installing Dafny:
 * Using IDEs: [VSCode](#Visual-studio-code), [Emacs](#Emacs)
 * Installing a binary build ([Windows](#windows-binary), [Linux](#linux-binary), or [Mac](#Mac-binary))
 * Installing and building from source ([Windows](#windows-source), [Linux](#linux-source), or [Mac](#Mac-source))
-* [Installing the tools necessary to compile to other languages](#compile)
+* [Installing the tools necessary to compile to other languages](#compiling-dafny)
 * [Installing the tools necessary to build the reference manual](#building-the-reference-manual)
 
 Try Dafny Online
@@ -74,7 +74,7 @@ To install a binary installation of dafny on Linux (e.g., Ubuntu), do the follow
 
 Within the unzipped Linux distribution, the dafny executable is `dafny/dafny`
 
-If you intend to use the Dafny compiler, install the appropriate tools as described [here](#compile)
+If you intend to use the Dafny compiler, install the appropriate tools as described [here](#compiling-dafny)
 
 After the compiler dependencies are installed, you can run a quick test of the installation by running the script 
 `$INSTALL/dafny/quicktest.sh`
@@ -94,7 +94,7 @@ though this version can lag the release on the Dafny github releases page
 
 Within the unzipped Mac distribution, the dafny executable is `dafny/dafny`
 
-If you intend to use the Dafny compiler, install the appropriate tools as described [here](#compile).
+If you intend to use the Dafny compiler, install the appropriate tools as described [here](#compiling-dafny).
 
 After the compiler dependencies are installed, you can run a quick test of the installation by running the script 
 `$INSTALL/dafny/quicktest.sh`
@@ -157,7 +157,7 @@ Third, build the Dafny project:
        unzip z3-4.8.5-x64-ubuntu-16.04.zip
        mv z3-4.8.5-x64-ubuntu-16.04 dafny/Binaries/z3
 
-4. Install the compiler dependences as described [here](#compile).
+4. Install the compiler dependences as described [here](#compiling-dafny).
 
 5. Run Dafny using the `dafny` shell script in the Scripts directory:
        BASE_DIRECTORY/dafny/Scripts/dafny
@@ -206,20 +206,20 @@ or
        unzip z3-4.8.5-x64-osx-10.14.2.zip
        mv z3-4.8.5-x64-osx-10.14.2 dafny/Binaries/z3
 
-4. Install the compiler dependences as described [here](#compile).
+4. Install the compiler dependences as described [here](#compiling-dafny).
 
 5. Run Dafny using the `dafny` shell script in the Scripts directory:
        BASE_DIRECTORY/dafny/Scripts/dafny
    You can run a quick test of the installation by executing
        BASE_DIRECTORY/dafny/Scripts/quicktest.sh
 
-5. (Optional -- for testing) The Dafny test infrastructure uses a python tool 'lit'. Install it as follows:
+6. (Optional -- for testing) The Dafny test infrastructure uses a python tool 'lit'. Install it as follows:
    * run `pip install lit OutputCheck` or, if using python3, `pip3 install lit OutputCheck`
    * You may need to add the installation directory to your PATH
    * To execute the tests: `cd BASE_DIRECTORY/dafny/Test; lit .`
 The tests take a while, depending on your machine, but emit progress output.
 
-# Compiling Dafny {#compile}
+# Compiling Dafny
 
 By default, Dafny compiles to .NET. If you want to compile to other languages, make sure you
 have the appropriate dependencies installed (see below) and then use the `/compileTarget:` flag.
