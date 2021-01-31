@@ -5,7 +5,7 @@ This page has instructions for installing Dafny:
 * Using IDEs: [VSCode](#Visual-studio-code), [Emacs](#Emacs)
 * Installing a binary build ([Windows](#windows-binary), [Linux](#linux-binary), or [Mac](#Mac-binary))
 * Installing and building from source ([Windows](#windows-source), [Linux](#linux-source), or [Mac](#Mac-source))
-* [Installing the tools necessary to compile to other languages](#compiling-dafny)
+* [Installing the tools necessary to compile to other languages](#compile)
 * [Installing the tools necessary to build the reference manual](#building-the-reference-manual)
 
 Try Dafny Online
