@@ -68,20 +68,25 @@ Then:
 ## Linux (Binary)
 
 To install a binary installation of dafny on Linux (e.g., Ubuntu), do the following:
-* Install .NET core v5.0. See: `https://docs.microsoft.com/dotnet/core/install/linux`
+* Install .NET core v5.0. See: `https://docs.microsoft.com/dotnet/core/install/linux` or `sudo apt install botnet-sdk-5.0`
 * Install the Linux binary version of Dafny, from `https://github.com/dafny-lang/dafny/releases/latest`
 * Unzip the downloaded file in a (empty) location of your choice
 
 Within the unzipped Linux distribution, the dafny executable is `dafny/dafny`
 
-If you intend to use the Dafny compiler, install the appropriate tools as described [here](#compiling-dafny)
+If you intend to use the Dafny compiler, install the appropriate tools as described [here](#compile)
+
+After the compiler dependencies are installed, you can run a quick test of the installation by running the script 
+`$INSTALL/dafny/quicktest.sh`
 
 ## Mac (Binary)
 
 To install a binary installation of dafny on Mac OS, do the following:
 * Install .NET 5.0: `brew install dotnet-sdk` or from `https://docs.microsoft.com/dotnet/core/install/linux`
 * Install the Mac binary version of Dafny, from `https://github.com/dafny-lang/dafny/releases/latest`
-* Unzip the downloaded file in a (empty) location of your choice
+* Unzip the downloaded file in a (empty) location of your choice ($INSTALL)
+* cd into the installation directory (`$INSTALL/dafny`) and run `xattr -d com.apple.quarantine *.dylib dafny DafnyServer *.dll z3/bin/z3`
+  or, more easily, run the script `$INSTALL/dafny/allow_on_mac.sh`
 
 Alternatively, you can use [Homebrew](https://brew.sh) to install Dafny:
        `brew install dafny`
@@ -89,7 +94,10 @@ though this version can lag the release on the Dafny github releases page
 
 Within the unzipped Mac distribution, the dafny executable is `dafny/dafny`
 
-If you intend to use the Dafny compiler, install the appropriate tools as described [here](#compiling-dafny)
+If you intend to use the Dafny compiler, install the appropriate tools as described [here](#compile).
+
+After the compiler dependencies are installed, you can run a quick test of the installation by running the script 
+`$INSTALL/dafny/quicktest.sh`
 
 # Building (and developing) from source code
 
@@ -149,10 +157,14 @@ Third, build the Dafny project:
        unzip z3-4.8.5-x64-ubuntu-16.04.zip
        mv z3-4.8.5-x64-ubuntu-16.04 dafny/Binaries/z3
 
-4. Run Dafny using the `dafny` shell script in the Scripts directory:
-       BASE_DIRECTORY/dafny/Scripts/dafny
+4. Install the compiler dependences as described [here](#compile).
 
-5. (Optional -- for testing) The Dafny test infrastructure uses a python tool 'lit'. Install it as follows:
+5. Run Dafny using the `dafny` shell script in the Scripts directory:
+       BASE_DIRECTORY/dafny/Scripts/dafny
+   You can run a quick test of the installation by executing
+       BASAE_DIRECTORY/dafny/Scripts/quicktest.sh
+
+6. (Optional -- for testing) The Dafny test infrastructure uses a python tool 'lit'. Install it as follows:
    * run `pip install lit OutputCheck` or, if using python3, `pip3 install lit OutputCheck`
    * You may need to add the installation directory to your PATH
    * To execute the tests: `cd BASE_DIRECTORY/dafny/Test; lit .`
@@ -194,8 +206,12 @@ or
        unzip z3-4.8.5-x64-osx-10.14.2.zip
        mv z3-4.8.5-x64-osx-10.14.2 dafny/Binaries/z3
 
-4. Run Dafny using the `dafny` shell script in the Scripts directory:
+4. Install the compiler dependences as described [here](#compile).
+
+5. Run Dafny using the `dafny` shell script in the Scripts directory:
        BASE_DIRECTORY/dafny/Scripts/dafny
+   You can run a quick test of the installation by executing
+       BASE_DIRECTORY/dafny/Scripts/quicktest.sh
 
 5. (Optional -- for testing) The Dafny test infrastructure uses a python tool 'lit'. Install it as follows:
    * run `pip install lit OutputCheck` or, if using python3, `pip3 install lit OutputCheck`
@@ -203,7 +219,7 @@ or
    * To execute the tests: `cd BASE_DIRECTORY/dafny/Test; lit .`
 The tests take a while, depending on your machine, but emit progress output.
 
-# Compiling Dafny
+# Compiling Dafny {#compile}
 
 By default, Dafny compiles to .NET. If you want to compile to other languages, make sure you
 have the appropriate dependencies installed (see below) and then use the `/compileTarget:` flag.
