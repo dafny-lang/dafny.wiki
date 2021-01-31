@@ -69,17 +69,17 @@ Then:
 
 To install a binary installation of dafny on Linux (e.g., Ubuntu), do the following:
 * Install .NET core v5.0. See: `https://docs.microsoft.com/dotnet/core/install/linux`
-* [.NET 3.1 is not needed to run the binary release]
 * Install the Linux binary version of Dafny, from `https://github.com/dafny-lang/dafny/releases/latest`
 * Unzip the downloaded file in a (empty) location of your choice
 
 Within the unzipped Linux distribution, the dafny executable is `dafny/dafny`
 
+If you intend to use the Dafny compiler, install the appropriate tools as described [here](#compiling-dafny)
+
 ## Mac (Binary)
 
 To install a binary installation of dafny on Mac OS, do the following:
 * Install .NET 5.0: `brew install dotnet-sdk` or from `https://docs.microsoft.com/dotnet/core/install/linux`
-* [.NET 3.1 is not needed to run the binary release]
 * Install the Mac binary version of Dafny, from `https://github.com/dafny-lang/dafny/releases/latest`
 * Unzip the downloaded file in a (empty) location of your choice
 
@@ -89,6 +89,7 @@ though this version can lag the release on the Dafny github releases page
 
 Within the unzipped Mac distribution, the dafny executable is `dafny/dafny`
 
+If you intend to use the Dafny compiler, install the appropriate tools as described [here](#compiling-dafny)
 
 # Building (and developing) from source code
 
