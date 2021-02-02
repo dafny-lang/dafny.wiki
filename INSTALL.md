@@ -23,7 +23,7 @@ Using an IDE
 ## Visual Studio Code
 
 0. Install [Visual Studio Code](https://code.visualstudio.com/)
-1. If you are on a Mac or Linux, install dotnet 5.0, as described under those platforms below.  
+1. If you are on a Mac or Linux, install .NET 5.0, as described under those platforms below.  
 2. In Visual Studio Code, press `Ctrl+P` (or `⌘P` on a Mac), and enter `ext install correctnessLab.dafny-vscode`.
 3. If you open a `.dfy` file, Dafny VSCode offers to download and install the latest Dafny: 
   ![Dafny Installation](https://raw.githubusercontent.com/DafnyVSCode/Dafny-VSCode/develop/installation.gif)
@@ -68,7 +68,7 @@ Then:
 ## Linux (Binary)
 
 To install a binary installation of dafny on Linux (e.g., Ubuntu), do the following:
-* Install .NET core v5.0. See: `https://docs.microsoft.com/dotnet/core/install/linux` or `sudo apt install botnet-sdk-5.0`
+* Install .NET 5.0. See: `https://docs.microsoft.com/dotnet/core/install/linux` or `sudo apt install botnet-sdk-5.0`
 * Install the Linux binary version of Dafny, from `https://github.com/dafny-lang/dafny/releases/latest`
 * Unzip the downloaded file in a (empty) location of your choice
 
@@ -82,7 +82,7 @@ After the compiler dependencies are installed, you can run a quick test of the i
 ## Mac (Binary)
 
 To install a binary installation of dafny on Mac OS, do the following:
-* Install .NET 5.0: `brew install dotnet-sdk` or from `https://docs.microsoft.com/dotnet/core/install/linux`
+* Install .NET 5.0: `brew install dotnet-sdk` or from `https://docs.microsoft.com/dotnet/core/install/macos`
 * Install the Mac binary version of Dafny, from `https://github.com/dafny-lang/dafny/releases/latest`
 * Unzip the downloaded file in a (empty) location of your choice ($INSTALL)
 * cd into the installation directory (`$INSTALL/dafny`) and run `xattr -d com.apple.quarantine *.dylib dafny DafnyServer *.dll z3/bin/z3`
@@ -126,8 +126,7 @@ Third, build the Dafny project:
 ## Linux (Source)
 
 0. Dependencies:
-   * Install .NET Core 5.0 as described above
-   * Also install .NET 3.1: https://dotnet.microsoft.com/download/dotnet-core/3.1
+   * Install .NET 5.0 as described above
    * Install python3: e.g., `sudo apt install python3 python3-pip`
    * If you intend to compile to Java, install Java and gradle
 
@@ -174,7 +173,6 @@ The tests take a while, depending on your machine, but emit progress output.
 
 0. Dependencies:
    * Install .NET (5.0): `brew install dotnet`
-   * Install .NET core 3.1. Use the installer from this link: `https://dotnet.microsoft.com/download/dotnet-core/thank-you/sdk-3.1.405-macos-x64-installer`
    * [python3 and pip3 are needed but they are likely already part of the Mac installation]
    * (Optional) Install java (possibly use `brew install openjdk@8`)
    * (Optional) Install gradle (possibly use `brew install gradle`)
