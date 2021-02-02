@@ -68,7 +68,7 @@ Then:
 ## Linux (Binary)
 
 To install a binary installation of dafny on Linux (e.g., Ubuntu), do the following:
-* Install .NET 5.0. See: `https://docs.microsoft.com/dotnet/core/install/linux` or `sudo apt install botnet-sdk-5.0`
+* Install .NET 5.0. See: `https://docs.microsoft.com/dotnet/core/install/linux` or `sudo apt install dotnet-sdk-5.0`
 * Install the Linux binary version of Dafny, from `https://github.com/dafny-lang/dafny/releases/latest`
 * Unzip the downloaded file in a (empty) location of your choice
 
@@ -172,7 +172,7 @@ The tests take a while, depending on your machine, but emit progress output.
 ## Mac (Source)
 
 0. Dependencies:
-   * Install .NET (5.0): `brew install dotnet`
+   * Install .NET (5.0): `brew install dotnet-sdk`
    * [python3 and pip3 are needed but they are likely already part of the Mac installation]
    * (Optional) Install java (possibly use `brew install openjdk@8`)
    * (Optional) Install gradle (possibly use `brew install gradle`)
