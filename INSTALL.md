@@ -23,7 +23,7 @@ Using an IDE
 ## Visual Studio Code
 
 0. Install [Visual Studio Code](https://code.visualstudio.com/)
-1. If you are on a Mac or Linux, install dotnet core 3.1, as described under those platforms below.  
+1. If you are on a Mac or Linux, install dotnet 5.0, as described under those platforms below.  
 2. In Visual Studio Code, press `Ctrl+P` (or `⌘P` on a Mac), and enter `ext install correctnessLab.dafny-vscode`.
 3. If you open a `.dfy` file, Dafny VSCode offers to download and install the latest Dafny: 
   ![Dafny Installation](https://raw.githubusercontent.com/DafnyVSCode/Dafny-VSCode/develop/installation.gif)
