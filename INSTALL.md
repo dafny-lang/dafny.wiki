@@ -36,7 +36,7 @@ information on how to set-up Emacs to work with Dafny. In short, it boils down
 to running `[M-x package-install RET boogie-friends RET]` and adding the following
 to your `.emacs`:
 ```
-(setq flycheck-dafny-executable "BASE-DIRECTORY/dafny/Binaries/dafny")
+(setq flycheck-dafny-executable "BASE-DIRECTORY/dafny/Scripts/dafny")
 ```
 
 Do look at the README, though! It's full of useful tips.
