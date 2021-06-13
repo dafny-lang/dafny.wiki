@@ -283,3 +283,7 @@ On Mac:
 * `sudo tlmgr install framed tcolorbox environ trimspaces`
 
 Then, in the top-level directory of the source distribution: `make refman`
+
+# Building the language server
+
+Note that to run the unit tests in the `DafnyLanguageServer.Test` project, you will need to copy the `z3` directory to `Source/DafnyLanguageServer.Test/bin/Debug/net5.0/z3` as well.
