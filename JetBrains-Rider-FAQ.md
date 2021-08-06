@@ -1,6 +1,6 @@
 [Rider](https://www.jetbrains.com/rider/) is a nice IDE for editing C# code.  It has a highlighting editor, debugger, and run configurations analogous to IntelliJ.
 
-You will need at least version 2020.3, as Dafny is build with .NET 5.0 and previous version of Rider do not support that platform. If you attempt to build with older versions you may hit errors like `Package Boogie.ExecutionEngine 2.9.2 is not compatible with netcoreapp5.0`. See https://rider-support.jetbrains.com/hc/en-us/articles/360012728920-Support-for-the-NET-SDK-5-0.
+You will need at least version 2020.3, as Dafny is build with .NET 5.0 and previous versions of Rider do not support that platform. If you attempt to build with older versions you may hit errors like `Package Boogie.ExecutionEngine 2.9.2 is not compatible with netcoreapp5.0`. See https://rider-support.jetbrains.com/hc/en-us/articles/360012728920-Support-for-the-NET-SDK-5-0.
 
 Although there is no well-maintained Dafny plugin for JetBrains IDEs, it is still possible to get Dafny syntax highlighting on *.dfy files (such as the test files) with the following steps.
 
