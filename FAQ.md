@@ -16,7 +16,7 @@ Dafny is incomplete for (at least) the following reasons:
 
 ## What guarantees does Dafny make about programs that pass the verifier? What about programs that don't pass?
 
-In an ideal world, Dafny would report errors for exactly those programs that are incorrect. Unfortunately, checking whether a program meets its specification is undecidable in general. As a result, Dafny sometimes reports verification-time errors on programs are correct on every run-time execution. **This is not a bug in Dafny, but a fundamental design decision in response to undecidability.** In general, the phenomenon of reporting errors even on correct programs is called "incompleteness".
+In an ideal world, Dafny would report errors for exactly those programs that are incorrect. Unfortunately, checking whether a program meets its specification is undecidable in general. As a result, Dafny sometimes reports verification-time errors on programs that are correct on every run-time execution. **This is not a bug in Dafny, but a fundamental design decision in response to undecidability.** In general, the phenomenon of reporting errors even on correct programs is called "incompleteness".
 
 On the other hand, if Dafny fails to report an error on a program that is incorrect at run time, that *is* a bug. If you find an example of such a program, please [file an issue](https://github.com/Microsoft/dafny/issues). In general, the goal of always reporting an error on incorrect programs is called "soundness". 
 
