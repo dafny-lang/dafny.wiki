@@ -7,6 +7,7 @@ This page has instructions for installing Dafny:
 * Installing and building from source ([Windows](#windows-source), [Linux](#linux-source), or [Mac](#Mac-source))
 * [Installing the tools necessary to compile to other languages](#compiling-dafny)
 * [Installing the tools necessary to build the reference manual](#building-the-reference-manual)
+* [Build against a custom Boogie](#build-against-a-custom-boogie)
 
 Try Dafny Online
 ================
