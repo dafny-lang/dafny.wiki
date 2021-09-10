@@ -25,4 +25,5 @@ Make sure to check out the Dafny tutorial at https://rise4fun.com/Dafny/tutorial
 
 * [Running Dafny's test suite](https://github.com/dafny-lang/dafny/wiki/Running-Dafny's-test-suite)
 * [JetBrains Rider FAQ](https://github.com/dafny-lang/dafny/wiki/JetBrains-Rider-FAQ)
+* [Building against a custom Boogie](https://github.com/dafny-lang/dafny/wiki/INSTALL#build-against-a-custom-boogie)
 
