@@ -4,11 +4,11 @@ You will need at least version 2020.3, as Dafny is build with .NET 5.0 and previ
 
 Although there is no well-maintained Dafny plugin for JetBrains IDEs, it is still possible to get Dafny syntax highlighting on *.dfy files (such as the test files) with the following steps.
 
-1. Clone the `Dafny-VSCode` repository as a sibling directory of the `dafny` repository (or anywhere else you like): https://github.com/DafnyVSCode/Dafny-VSCode
+1. Clone the `ide-vscode` repository as a sibling directory of the `dafny` repository (or anywhere else you like): https://github.com/dafny-lang/ide-vscode
 2. Open Preferences in Rider (cmd-,)
 3. Go to `Editor` -> `TextMate Bundles`
 4. Click the `+` in the bottom left corner
-5. Select the `Dafny-VSCode/client/syntaxes` folder
+5. Select the `ide-vscode/syntaxes` folder
 6. Save changes
 
 #### Why isn't Rider code folding my gigantic files like Resolver.cs?
