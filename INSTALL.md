@@ -227,7 +227,7 @@ Note, the tests in the `Test/comp` folder run the Dafny compiler to produce code
 JavaScript, and Go. If you don't have all the dependencies installed, many tests will fail.
 
 To set up Dafny to compile to JavaScript (node.js):
-* Install node.js from [https://nodejs.org/en/download](#https://nodejs.org/en/download) or
+* Install node.js from [https://nodejs.org/en/download](https://nodejs.org/en/download) or
    * Linux: `sudo apt install nodejs npm` and make sure `node` and `npm` are on your path
    * Mac: `brew install node`
 * Install the bignumber.js package (see https://github.com/MikeMcl/bignumber.js) by running:
