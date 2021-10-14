@@ -125,11 +125,18 @@ Second, clone the Dafny source code.
 
    `git clone https://github.com/dafny-lang/dafny`
 
-Third, build the Dafny project on the command line:
+Third, build the Dafny project, either on the command line:
    `dotnet build dafny\Source\Dafny.sln`
+or open Visual Studio, and open `dafny/Source/Dafny.sln`, and click on Build > Build solution while the project `Dafny Runtime` is still the startup project (in bold)
 
-<!-- or open the `Dafny` repository using Visual Studio, it will suggest to open `Source/Dafny.sln`.
-Then, you -->
+To run Dafny on a particular file:
+- Right-click the project `DafnyDriver`, and set as startup project
+- Click Debug > DafnyDriver Debug properties...
+- In the textarea "Application arguments", write the path to the file you would like to run Dafny on, e.g. `"..\..\Test.dfy"` with the double quotes, if the file `Test.dfy` is next to the `dafny` folder, and save
+- Now, press F5 to compile Dafny and run it on the specified file.
+
+
+
 
 ## Linux (Source)
 
