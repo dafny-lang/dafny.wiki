@@ -113,10 +113,7 @@ First, install the following external dependencies:
 -   [Code contract extension](https://visualstudiogallery.msdn.microsoft.com/1ec7db13-3363-46c9-851f-1ce455f66970)
 -   [NUnit test adapter](https://visualstudiogallery.msdn.microsoft.com/6ab922d0-21c0-4f06-ab5f-4ecd1fe7175d)
 -   [Python 3](https://www.python.org/downloads/) which should come bundled with [pip](http://pip.readthedocs.org/en/stable/installing/), or manually install pip.
--   [z3](https://github.com/Z3Prover/z3) prover:
-    1. Go to releases, select the last one, download the zip according to your system
-    2. Unzip the Z3 folder wherever you want (e.g. `c:\Program Files`) and make sure the `bin/` folder is accessible from the command line by updating the PATH environment variable.
--   To install lit (for test run) run `pip install lit` and `pip install OutputCheck`
+-   To install lit and OutputCheck (for test run) run `pip install lit OutputCheck`
 -   To install pre-commit checks, run:
     - `pip install pre-commit`
     - `pre-commit install`
@@ -129,14 +126,19 @@ Third, build the Dafny project, either on the command line:
    `dotnet build dafny\Source\Dafny.sln`
 or open Visual Studio, and open `dafny/Source/Dafny.sln`, and click on Build > Build solution while the project `Dafny Runtime` is still the startup project (in bold)
 
+To run Dafny on a particular file, or to run the tests, you'll have to install a prover such as CVC4 or [z3](https://github.com/Z3Prover/z3).
+For [z3](https://github.com/Z3Prover/z3), do the following:
+1. Go to [releases](https://github.com/Z3Prover/z3/releases), select the last one, download the zip according to your system
+2. Unzip the content of the Z3 folder into `dafny\Binaries\z3` so that `dafny\Binaries\z3\bin\z3.exe` exists.
+3. (optional, depending on configuration) Make sure the `dafny\Binaries\z3\bin` folder is accessible from the command line by updating the PATH environment variable.
+
 To run Dafny on a particular file:
 - Right-click the project `DafnyDriver`, and set as startup project
 - Click Debug > DafnyDriver Debug properties...
 - In the textarea "Application arguments", write the path to the file you would like to run Dafny on, e.g. `"..\..\Test.dfy"` with the double quotes, if the file `Test.dfy` is next to the `dafny` folder, and save
 - Now, press F5 to compile Dafny and run it on the specified file.
 
-
-
+To run the tests, go to `dafny/Test` and run `lit .`
 
 ## Linux (Source)
 
