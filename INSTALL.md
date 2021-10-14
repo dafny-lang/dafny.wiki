@@ -108,21 +108,28 @@ If you want access to the very latest Dafny developments or you want to extend D
 
 First, install the following external dependencies:
 
--   Visual Studio 2017 or newer
+-   Visual Studio 2017 or newer, or the free [Visual Studio Community Edition](https://visualstudio.microsoft.com/vs/community/)
 -   [Visual Studio SDK extension](https://visualstudiogallery.msdn.microsoft.com/b2fa5b3b-25eb-4a2f-80fd-59224778ea98)
 -   [Code contract extension](https://visualstudiogallery.msdn.microsoft.com/1ec7db13-3363-46c9-851f-1ce455f66970)
 -   [NUnit test adapter](https://visualstudiogallery.msdn.microsoft.com/6ab922d0-21c0-4f06-ab5f-4ecd1fe7175d)
--   To install lit (for test run):
-    -   first, install [python](https://www.python.org/downloads/)
-    -   second, install [pip](http://pip.readthedocs.org/en/stable/installing/)
-    -   last, run "pip install lit" and "pip install OutputCheck"
+-   [Python 3](https://www.python.org/downloads/) which should come bundled with [pip](http://pip.readthedocs.org/en/stable/installing/), or manually install pip.
+-   [z3](https://github.com/Z3Prover/z3) prover:
+    1. Go to releases, select the last one, download the zip according to your system
+    2. Unzip the Z3 folder wherever you want (e.g. `c:\Program Files`) and make sure the `bin/` folder is accessible from the command line by updating the PATH environment variable.
+-   To install lit (for test run) run `pip install lit` and `pip install OutputCheck`
+-   To install pre-commit checks, run:
+    - `pip install pre-commit`
+    - `pre-commit install`
 
 Second, clone the Dafny source code.
 
    `git clone https://github.com/dafny-lang/dafny`
 
-Third, build the Dafny project:
+Third, build the Dafny project on the command line:
    `dotnet build dafny\Source\Dafny.sln`
+
+<!-- or open the `Dafny` repository using Visual Studio, it will suggest to open `Source/Dafny.sln`.
+Then, you -->
 
 ## Linux (Source)
 
