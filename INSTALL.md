@@ -124,7 +124,7 @@ or open Visual Studio, and open `dafny/Source/Dafny.sln`, and click on Build > B
 
 To run Dafny on a particular file, or to run the tests, you'll have to install a prover such as CVC4 or [z3](https://github.com/Z3Prover/z3).
 For [z3](https://github.com/Z3Prover/z3), do the following:
-1. Go to [releases](https://github.com/Z3Prover/z3/releases), select the last one, download the zip according to your system
+1. Go to [the release of version 4.8.5](https://github.com/Z3Prover/z3/releases/tag/Z3-4.8.5), download the zip according to your system
 2. Unzip the content of the Z3 folder into `dafny\Binaries\z3` so that `dafny\Binaries\z3\bin\z3.exe` exists.
 3. (optional, depending on configuration) Make sure the `dafny\Binaries\z3\bin` folder is accessible from the command line by updating the PATH environment variable.
 
