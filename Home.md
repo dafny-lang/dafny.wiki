@@ -2,7 +2,7 @@ Welcome to the Dafny wiki!
 
 This Wiki contains specific and in-depth information on working with Dafny.
 
-Make sure to check out the Dafny tutorial at https://rise4fun.com/Dafny/tutorial/Guide for a more general introduction to Dafny.
+Make sure to check out the [Dafny tutorial](https://github.com/dafny-lang/dafny/blob/master/docs/OnlineTutorial/guide.md) for a more general introduction to Dafny.
 
 ### Setup
 
