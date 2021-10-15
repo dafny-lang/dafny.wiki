@@ -117,7 +117,7 @@ First, install the following external dependencies:
 -   To install pre-commit checks to verify the style of C# files, run:
     - `pip install pre-commit`
     - `pre-commit install`
-    - If you had any personal pre-commit scripts before, [follow these steps](https://github.com/dafny-lang/dafny/wiki/INSTALL#keeping-existing-pre-commit-hooks-when-building-from-source) to keep them.
+    - If you had any pre-commit scripts before, [follow these steps](https://github.com/dafny-lang/dafny/wiki/INSTALL#keeping-existing-pre-commit-hooks-when-building-from-source) to keep them.
 
 Second, clone the Dafny source code.
 
@@ -163,7 +163,7 @@ To run the tests, go to `dafny/Test` and run `lit .`
        ## If java support is desired:
        make runtime
 
-If you had any personal pre-commit scripts before, [follow these steps](https://github.com/dafny-lang/dafny/wiki/INSTALL#keeping-existing-pre-commit-hooks-when-building-from-source) to keep them.
+If you had any pre-commit scripts before, [follow these steps](https://github.com/dafny-lang/dafny/wiki/INSTALL#keeping-existing-pre-commit-hooks-when-building-from-source) to keep them.
 
 3. Install Z3 version 4.8.5 (not the most recent version of Z3)
        
@@ -212,7 +212,7 @@ The tests take a while, depending on your machine, but emit progress output.
        ## If java support is desired:
        make runtime
 
-If you had any personal pre-commit scripts before, [follow these steps](https://github.com/dafny-lang/dafny/wiki/INSTALL#keeping-existing-pre-commit-hooks-when-building-from-source) to keep them.
+If you had any pre-commit scripts before, [follow these steps](https://github.com/dafny-lang/dafny/wiki/INSTALL#keeping-existing-pre-commit-hooks-when-building-from-source) to keep them.
 
 3. Download and unpack Z3 (Dafny looks for `z3` in Binaries/z3/bin/) version 4.8.5 (note, this is not the latest version of Z3). You can use
 
