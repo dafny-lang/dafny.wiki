@@ -32,7 +32,7 @@ information on how to set-up Emacs to work with Dafny. In short, it boils down
 to running `[M-x package-install RET boogie-friends RET]` and adding the following
 to your `.emacs`:
 ```
-(setq flycheck-dafny-executable "BASE-DIRECTORY/dafny/Scripts/dafny")
+(setq flycheck-dafny-executable "[path to dafny]/dafny/Scripts/dafny")
 ```
 
 Do look at the README, though! It's full of useful tips.
@@ -143,13 +143,8 @@ To run the tests, go to `dafny/Test` and run `lit .`
    * Install python3: e.g., `sudo apt install python3 python3-pip`
    * If you intend to compile to Java, install Java and gradle
 
-1. Create an empty base directory
+1. Download and build Dafny:
 
-       mkdir BASE-DIRECTORY
-
-2. Download and build Dafny:
-
-       cd BASE-DIRECTORY
        git clone https://github.com/dafny-lang/dafny.git --recurse-submodules
        cd dafny
        make exe
@@ -160,28 +155,28 @@ To run the tests, go to `dafny/Test` and run `lit .`
 
 If you had any pre-commit scripts before, [follow these steps](https://github.com/dafny-lang/dafny/wiki/INSTALL#keeping-existing-pre-commit-hooks-when-building-from-source) to keep them.
 
-3. Install Z3 version 4.8.5 (not the most recent version of Z3)
+2. Install Z3 version 4.8.5 (not the most recent version of Z3)
        
-       `make -C BASE-DIRECTORY z3-ubuntu`
+       `make z3-ubuntu`
 
    OR
 
-       cd BASE-DIRECTORY
+       cd dafny/Binaries
        wget https://github.com/Z3Prover/z3/releases/download/Z3-4.8.5/z3-4.8.5-x64-ubuntu-16.04.zip
        unzip z3-4.8.5-x64-ubuntu-16.04.zip
-       mv z3-4.8.5-x64-ubuntu-16.04 dafny/Binaries/z3
+       mv z3-4.8.5-x64-ubuntu-16.04 z3
 
-4. Install the compiler dependences as described [here](#compiling-dafny).
+3. Install the compiler dependences as described [here](#compiling-dafny).
 
-5. Run Dafny using the `dafny` shell script in the Scripts directory:
-       BASE_DIRECTORY/dafny/Scripts/dafny
+4. Run Dafny using the `dafny` shell script in the Scripts directory:
+       dafny/Scripts/dafny
    You can run a quick test of the installation by executing
-       BASAE_DIRECTORY/dafny/Scripts/quicktest.sh
+       dafny/Scripts/quicktest.sh
 
-6. (Optional -- for testing) The Dafny test infrastructure uses a python tool 'lit'. Install it as follows:
+5. (Optional -- for testing) The Dafny test infrastructure uses a python tool 'lit'. Install it as follows:
    * run `pip install lit OutputCheck` or, if using python3, `pip3 install lit OutputCheck`
    * You may need to add the installation directory to your PATH
-   * To execute the tests: `cd BASE_DIRECTORY/dafny/Test; lit .`
+   * To execute the tests: `cd dafny/Test; lit .`
 The tests take a while, depending on your machine, but emit progress output.
 
 ## Mac (Source)
@@ -192,13 +187,8 @@ The tests take a while, depending on your machine, but emit progress output.
    * (Optional) Install java (possibly use `brew install openjdk@8`)
    * (Optional) Install gradle (possibly use `brew install gradle`)
 
-1. Create an empty base directory
+1. Download and build Dafny:
 
-       mkdir BASE-DIRECTORY
-
-2. Download and build Dafny:
-
-       cd BASE-DIRECTORY
        git clone https://github.com/dafny-lang/dafny.git --recurse-submodules
        cd dafny
        brew install pre-commit
@@ -212,26 +202,26 @@ If you had any pre-commit scripts before, [follow these steps](https://github.co
 3. Download and unpack Z3 (Dafny looks for `z3` in Binaries/z3/bin/) version 4.8.5 (note, this is not the latest version of Z3). You can use
 
        brew install wget
-       make -C BASE_DIRECTORY/dafny z3-mac
+       make z3-mac
 
 or
 
-       cd BASE-DIRECTORY
+       cd dafny/Binaries
        wget https://github.com/Z3Prover/z3/releases/download/Z3-4.8.5/z3-4.8.5-x64-osx-10.14.2.zip
        unzip z3-4.8.5-x64-osx-10.14.2.zip
-       mv z3-4.8.5-x64-osx-10.14.2 dafny/Binaries/z3
+       mv z3-4.8.5-x64-osx-10.14.2 z3
 
 4. Install the compiler dependences as described [here](#compiling-dafny).
 
 5. Run Dafny using the `dafny` shell script in the Scripts directory:
-       BASE_DIRECTORY/dafny/Scripts/dafny
+       dafny/Scripts/dafny
    You can run a quick test of the installation by executing
-       BASE_DIRECTORY/dafny/Scripts/quicktest.sh
+       dafny/Scripts/quicktest.sh
 
 6. (Optional -- for testing) The Dafny test infrastructure uses a python tool 'lit'. Install it as follows:
    * run `pip install lit OutputCheck` or, if using python3, `pip3 install lit OutputCheck`
    * You may need to add the installation directory to your PATH
-   * To execute the tests: `cd BASE_DIRECTORY/dafny/Test; lit .`
+   * To execute the tests: `cd dafny/Test; lit .`
 The tests take a while, depending on your machine, but emit progress output.
 
 ## Keeping existing pre-commit hooks when building from source
