@@ -1,7 +1,6 @@
 
 This page has instructions for installing Dafny:
 
-* [Using Dafny online (no installation)](#Try-Dafny-Online)
 * Using IDEs: [VSCode](#Visual-studio-code), [Emacs](#Emacs)
 * Installing a binary build ([Windows](#windows-binary), [Linux](#linux-binary), or [Mac](#Mac-binary))
 * Installing and building from source ([Windows](#windows-source), [Linux](#linux-source), or [Mac](#Mac-source))
@@ -9,17 +8,13 @@ This page has instructions for installing Dafny:
 * [Installing the tools necessary to build the reference manual](#building-the-reference-manual)
 * [Build against a custom Boogie](#build-against-a-custom-boogie)
 
-Try Dafny Online
-================
-
-The easiest way to get started with Dafny is to use [rise4fun](http://rise4fun.com/dafny), where you can write and verify Dafny programs without having to install anything. On rise4fun, you will also find the [online Dafny tutorial](http://rise4fun.com/Dafny/tutorial/guide).
-
-You'll get a much better Dafny experience from the Dafny IDEs, since they continuously run the verifier in
-the background. For most users, we recommend using Dafny with VS Code, which has an easy installation, as
-explained next:
-
 Using an IDE
 ============
+
+The easiest way to get started with Dafny is using the Dafny IDEs, since they continuously run the verifier in
+the background. Be sure to check out the [Dafny tutorial](https://github.com/dafny-lang/dafny/blob/master/docs/OnlineTutorial/guide.md)!
+
+For most users, we recommend using Dafny with VS Code, which has an easy installation, as explained next:
 
 ## Visual Studio Code
 
