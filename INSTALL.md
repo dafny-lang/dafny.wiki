@@ -114,9 +114,10 @@ First, install the following external dependencies:
 -   [NUnit test adapter](https://visualstudiogallery.msdn.microsoft.com/6ab922d0-21c0-4f06-ab5f-4ecd1fe7175d)
 -   [Python 3](https://www.python.org/downloads/) which should come bundled with [pip](http://pip.readthedocs.org/en/stable/installing/), or manually install pip.
 -   To install lit and OutputCheck (for test run) run `pip install lit OutputCheck`
--   To install pre-commit checks, run:
+-   To install pre-commit checks to verify the style of C# files, run:
     - `pip install pre-commit`
     - `pre-commit install`
+    - If you had any personal pre-commit scripts before, [follow these steps](https://github.com/dafny-lang/dafny/wiki/INSTALL#keeping-existing-pre-commit-hooks-when-building-from-source) to keep them.
 
 Second, clone the Dafny source code.
 
@@ -161,6 +162,8 @@ To run the tests, go to `dafny/Test` and run `lit .`
        pre-commit install
        ## If java support is desired:
        make runtime
+
+If you had any personal pre-commit scripts before, [follow these steps](https://github.com/dafny-lang/dafny/wiki/INSTALL#keeping-existing-pre-commit-hooks-when-building-from-source) to keep them.
 
 3. Install Z3 version 4.8.5 (not the most recent version of Z3)
        
@@ -209,6 +212,8 @@ The tests take a while, depending on your machine, but emit progress output.
        ## If java support is desired:
        make runtime
 
+If you had any personal pre-commit scripts before, [follow these steps](https://github.com/dafny-lang/dafny/wiki/INSTALL#keeping-existing-pre-commit-hooks-when-building-from-source) to keep them.
+
 3. Download and unpack Z3 (Dafny looks for `z3` in Binaries/z3/bin/) version 4.8.5 (note, this is not the latest version of Z3). You can use
 
        brew install wget
@@ -233,6 +238,15 @@ or
    * You may need to add the installation directory to your PATH
    * To execute the tests: `cd BASE_DIRECTORY/dafny/Test; lit .`
 The tests take a while, depending on your machine, but emit progress output.
+
+## Keeping existing pre-commit hooks when building from source
+
+If you install pre-commit, it will rename any existing pre-commit hook (`./git/hooks/pre-commit`) to a file name`pre-commit.legacy`, and put a python script named `pre-commit` instead.
+To keep any previous pre-commit hooks along with the new hook:
+* Rename `pre-commit` to `pre-commit-python`
+* Make `pre-commit-python` executable
+* Rename `pre-commit.legacy` to `pre-commit`
+* Add the line `./.git/hooks/pre-commit-python` to the file `pre-commit`.
 
 # Compiling Dafny
 
