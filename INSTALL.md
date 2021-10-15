@@ -121,7 +121,7 @@ First, install the following external dependencies:
 
 Second, clone the Dafny source code.
 
-   `git clone https://github.com/dafny-lang/dafny`
+   `git clone https://github.com/dafny-lang/dafny --recurse-submodules`
 
 Third, build the Dafny project, either on the command line:
    `dotnet build dafny\Source\Dafny.sln`
@@ -323,7 +323,7 @@ Note that to run the unit tests in the `DafnyLanguageServer.Test` project, you w
 Dafny is tightly integrated with Boogie. Sometimes we want to make Boogie changes and test those changes against Dafny. To do that, you must replace the Boogie NuGet package reference with project references to a locally checked out Boogie. We've added the git patch `customBoogie.patch` to the Dafny repository to make this easier. The patch requires that a Boogie repository with directory `boogie` is a sibling of the Dafny repository.
 
 Step to use:
-* `git clone git@github.com:dafny-lang/dafny.git`
+* `git clone git@github.com:dafny-lang/dafny.git --recurse-submodules`
 * `git clone git@github.com:boogie-org/boogie.git`
 * `cd dafny` 
 * `git apply customBoogie.patch`
