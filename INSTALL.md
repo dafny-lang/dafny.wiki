@@ -150,8 +150,6 @@ To run the tests, go to `dafny/Test` and run `lit .`
        make exe
        pip3 install pre-commit
        pre-commit install
-       ## If java support is desired:
-       make runtime
 
 If you had any pre-commit scripts before, [follow these steps](https://github.com/dafny-lang/dafny/wiki/INSTALL#keeping-existing-pre-commit-hooks-when-building-from-source) to keep them.
 
@@ -194,8 +192,6 @@ The tests take a while, depending on your machine, but emit progress output.
        brew install pre-commit
        pre-commit install
        make exe
-       ## If java support is desired:
-       make runtime
 
 If you had any pre-commit scripts before, [follow these steps](https://github.com/dafny-lang/dafny/wiki/INSTALL#keeping-existing-pre-commit-hooks-when-building-from-source) to keep them.
 
@@ -259,7 +255,6 @@ To set up Dafny to compile to Java:
   or install Amazon Corretto from https://docs.aws.amazon.com/corretto/latest/corretto-11-ug/what-is-corretto-11.html
   (see the platform-specific links on the left of that page)
 * Install [gradle](https://gradle.org/) or, on a Mac, `brew install gradle`
-* Also, in working from a source build, build the Dafny runtime library for Java: `make runtime`;
 
 Dafny's command-line option `/compile:3` verifies, compiles, and runs your program. It works
 with any compilation target. If you want to do some of these steps manually (say, for a
@@ -299,10 +294,6 @@ On Mac:
 * `sudo tlmgr install framed tcolorbox environ trimspaces`
 
 Then, in the top-level directory of the source distribution: `make refman`
-
-# Building the language server
-
-Note that to run the unit tests in the `DafnyLanguageServer.Test` project, you will need to copy the `z3` directory to `Source/DafnyLanguageServer.Test/bin/Debug/net5.0/z3` as well.
 
 # Build against a custom Boogie
 Dafny is tightly integrated with Boogie. Sometimes we want to make Boogie changes and test those changes against Dafny. To do that, you must replace the Boogie NuGet package reference with project references to a locally checked out Boogie. We've added the git patch `customBoogie.patch` to the Dafny repository to make this easier. The patch requires that a Boogie repository with directory `boogie` is a sibling of the Dafny repository.
