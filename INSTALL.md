@@ -176,6 +176,7 @@ If you had any pre-commit scripts before, [follow these steps](https://github.co
    * run `pip install lit OutputCheck` or, if using python3, `pip3 install lit OutputCheck`
    * You may need to add the installation directory to your PATH
    * To execute the tests: `cd dafny/Test; lit .`
+     Make sure you [install all the dependencies](#compiling-dafny) to compile Dafny to other languages and run them.
 The tests take a while, depending on your machine, but emit progress output.
 
 ## Mac (Source)
@@ -219,6 +220,7 @@ or
    * run `pip install lit OutputCheck` or, if using python3, `pip3 install lit OutputCheck`
    * You may need to add the installation directory to your PATH
    * To execute the tests: `cd dafny/Test; lit .`
+     Make sure you [install all the dependencies](#compiling-dafny) to compile Dafny to other languages and run them.
 The tests take a while, depending on your machine, but emit progress output.
 
 ## Keeping existing pre-commit hooks when building from source
