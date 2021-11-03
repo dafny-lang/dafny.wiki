@@ -134,7 +134,8 @@ To run Dafny on a particular file:
 - In the textarea "Application arguments", write the path to the file you would like to run Dafny on, e.g. `"..\..\Test.dfy"` with the double quotes, if the file `Test.dfy` is next to the `dafny` folder, and save
 - Now, press F5 to compile Dafny and run it on the specified file.
 
-To run the tests, go to `dafny/Test` and run `lit .`
+To run the tests, go to `dafny/Test` and run `lit .`.  
+Make sure you [install all the dependencies](#compiling-dafny) to compile Dafny to other languages and run them.
 
 ## Linux (Source)
 
