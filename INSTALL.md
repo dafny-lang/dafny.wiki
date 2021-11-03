@@ -242,7 +242,7 @@ To set up Dafny to compile to JavaScript (node.js):
    * Linux: `sudo apt install nodejs npm` and make sure `node` and `npm` are on your path
    * Mac: `brew install node`
 * Install the bignumber.js package (see https://github.com/MikeMcl/bignumber.js) by running:
-  `npm install bignumber.js`. (Note the `.js` suffix in this package name.)
+  `npm install bignumber.js` inside the main `dafny/` directory. (Note the `.js` suffix in this package name.)
 
 To set up Dafny to compile to Go:
 * Install Go from [https://golang.org/dl](https://golang.org/dl) or
