@@ -99,6 +99,8 @@ After the compiler dependencies are installed, you can run a quick test of the i
 
 If you want access to the very latest Dafny developments or you want to extend Dafny yourself, install the source code, as explained here.
 
+Note that the Dafny integration tests are mainly written using the syntax defined by the [LLVM Integrated Tester (LIT) tool](https://llvm.org/docs/CommandGuide/lit.html), but are actually run using a custom xUnit adaptor in the `IntegrationTests` package. The configuration files for LIT are still temporarily present in the `Test` directory and therefore LIT is still likely to work, but its use is deprecated and will not be supported in the future. See [here](https://github.com/dafny-lang/dafny/blob/master/Test/README.md) for more details.
+
 ## Windows (Source)
 
 First, install the following external dependencies:
@@ -108,7 +110,6 @@ First, install the following external dependencies:
 -   [Code contract extension](https://visualstudiogallery.msdn.microsoft.com/1ec7db13-3363-46c9-851f-1ce455f66970)
 -   [NUnit test adapter](https://visualstudiogallery.msdn.microsoft.com/6ab922d0-21c0-4f06-ab5f-4ecd1fe7175d)
 -   [Python 3](https://www.python.org/downloads/) which should come bundled with [pip](http://pip.readthedocs.org/en/stable/installing/), or manually install pip.
--   To install lit and OutputCheck (for test run) run `pip install lit OutputCheck`
 -   To install pre-commit checks to verify the style of C# files, run:
     - `pip install pre-commit`
     - `pre-commit install`
@@ -134,7 +135,7 @@ To run Dafny on a particular file:
 - In the textarea "Application arguments", write the path to the file you would like to run Dafny on, e.g. `"..\..\Test.dfy"` with the double quotes, if the file `Test.dfy` is next to the `dafny` folder, and save
 - Now, press F5 to compile Dafny and run it on the specified file.
 
-To run the tests, go to `dafny/Test` and run `lit .`.  
+To run the integration tests, go to `dafny/Source/IntegrationTests` and run `dotnet test -v:n`. 
 Make sure you [install all the dependencies](#compiling-dafny) to compile Dafny to other languages and run them.
 
 ## Linux (Source)
@@ -172,10 +173,7 @@ If you had any pre-commit scripts before, [follow these steps](https://github.co
    You can run a quick test of the installation by executing
        dafny/Scripts/quicktest.sh
 
-5. (Optional -- for testing) The Dafny test infrastructure uses a python tool 'lit'. Install it as follows:
-   * run `pip install lit OutputCheck` or, if using python3, `pip3 install lit OutputCheck`
-   * You may need to add the installation directory to your PATH
-   * To execute the tests: `cd dafny/Test; lit .`
+5. To execute the integration tests: `cd dafny/Source/IntegrationTests; dotnet test -v:n`.
      Make sure you [install all the dependencies](#compiling-dafny) to compile Dafny to other languages and run them.
 The tests take a while, depending on your machine, but emit progress output.
 
@@ -216,10 +214,7 @@ or
    You can run a quick test of the installation by executing
        dafny/Scripts/quicktest.sh
 
-6. (Optional -- for testing) The Dafny test infrastructure uses a python tool 'lit'. Install it as follows:
-   * run `pip install lit OutputCheck` or, if using python3, `pip3 install lit OutputCheck`
-   * You may need to add the installation directory to your PATH
-   * To execute the tests: `cd dafny/Test; lit .`
+6. To execute the integration tests: `cd dafny/Source/IntegrationTests; dotnet test -v:n`.
      Make sure you [install all the dependencies](#compiling-dafny) to compile Dafny to other languages and run them.
 The tests take a while, depending on your machine, but emit progress output.
 
