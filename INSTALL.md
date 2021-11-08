@@ -21,8 +21,9 @@ For most users, we recommend using Dafny with VS Code, which has an easy install
 0. Install [Visual Studio Code](https://code.visualstudio.com/)
 1. If you are on a Mac or Linux, install .NET 5.0, as described under those platforms below.  
 2. In Visual Studio Code, press `Ctrl+P` (or `⌘P` on a Mac), and enter `ext install correctnessLab.dafny-vscode`.
-3. If you open a `.dfy` file, Dafny VSCode offers to download and install the latest Dafny: 
-  ![Dafny Installation](https://raw.githubusercontent.com/DafnyVSCode/Dafny-VSCode/develop/installation.gif)
+3. If you open a `.dfy` file, Dafny VSCode might offer to download and install the latest Dafny. You can also install the extension by browsing extensions: 
+  ![Dafny Installation](https://user-images.githubusercontent.com/3601079/140797102-b22ed600-7933-431d-9abd-6171a82baa77.gif)
+
 
 
 ## Emacs
