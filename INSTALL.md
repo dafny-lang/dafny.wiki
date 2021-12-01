@@ -275,8 +275,8 @@ verifying program named `MyProgram.dfy` that has a `Main` method), here's how:
     (including the `C:` on Windows).
   - After setting `GOPATH`, do `go run MyProgram-go/src/MyProgram.go`
 * To separately compile and run your program for Java:
-  - If you are compiling dafny from source, make sure the Java runtime library is built:
-       `make -C ${DAFNY} runtime`
+  - If you are compiling dafny from source, make sure the Java runtime library is built. This should be done automatically by building the
+    C# `DafnyRuntime` project, so just double-check that the `${DAFNY}/Binaries/DafnyRuntime.jar` exists.
   - `dafny /compileTarget:java MyProgram.dfy`
   - `java MyProgram ${DAFNY}/Binaries/DafnyRuntime.jar`
 
