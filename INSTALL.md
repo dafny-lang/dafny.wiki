@@ -300,8 +300,8 @@ Dafny is tightly integrated with Boogie. Sometimes we want to make Boogie change
 
 Step to use:
 * `git clone git@github.com:dafny-lang/dafny.git --recurse-submodules`
-* `git clone git@github.com:boogie-org/boogie.git`
 * `cd dafny` 
+* `git clone git@github.com:boogie-org/boogie.git`
 * `git apply customBoogie.patch`
 * `dotnet build Source/Dafny.sln`
 
