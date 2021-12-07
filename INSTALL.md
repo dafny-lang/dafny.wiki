@@ -7,6 +7,7 @@ This page has instructions for installing Dafny:
 * [Installing the tools necessary to compile to other languages](#compiling-dafny)
 * [Installing the tools necessary to build the reference manual](#building-the-reference-manual)
 * [Build against a custom Boogie](#build-against-a-custom-boogie)
+* [Running DafnyLanguageServer and DafnyPipeline Tests](#running-dafnylanguageserver-and-dafnypipeline-tests)
 
 Using an IDE
 ============
@@ -303,3 +304,19 @@ Step to use:
 * `cd dafny` 
 * `git apply customBoogie.patch`
 * `dotnet build Source/Dafny.sln`
+
+# Running DafnyLanguageServer and DafnyPipeline tests
+
+The tests are in the projects `DafnyLanguageServer.Test` and `DafnyPipeline.Test`. You can either run them through most IDEs or on the command line:
+
+* **IDE**: For example, in Visual Studio you can open the *Test Explorer* view:
+This view allows you to run (and debug) the whole test suite using the *Play* button or individual tests by right-clicking them.
+
+![image](https://user-images.githubusercontent.com/18049310/144995954-d07e15b6-30f0-440a-a816-066c2942df1c.png)
+
+* **Command line**: You can also execute the tests through the command line:
+```sh
+dotnet test .\Source\DafnyLanguageServer.Test\DafnyLanguageServer.Test.csproj
+```
+
+It's important to note that you may have to place *z3* in the build directory of the tests. That's `DafnyLanguageServer.Test/bin/Debug/net5.0` and `DafnyLanguageServer.Test/bin/Release/net5.0`, depending on your build settings. Alternatively, you can ensure that `z3/bin`'s directory is accessible from the `PATH` environment variable.
