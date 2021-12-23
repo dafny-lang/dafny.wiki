@@ -143,7 +143,7 @@ Make sure you [install all the dependencies](#compiling-dafny) to compile Dafny 
 ## Linux (Source)
 
 0. Dependencies:
-   * Install .NET 5.0 as described above
+   * Install .NET 6.0 as described above
    * Install python3: e.g., `sudo apt install python3 python3-pip`
    * If you intend to compile to Java, install Java and gradle
 
@@ -182,7 +182,7 @@ The tests take a while, depending on your machine, but emit progress output.
 ## Mac (Source)
 
 0. Dependencies:
-   * Install .NET (5.0): `brew install dotnet-sdk`
+   * Install .NET (6.0): `brew install dotnet-sdk`
    * [python3 and pip3 are needed but they are likely already part of the Mac installation]
    * (Optional) Install java (possibly use `brew install openjdk@8`)
    * (Optional) Install gradle (possibly use `brew install gradle`)
@@ -319,4 +319,4 @@ This view allows you to run (and debug) the whole test suite using the *Play* bu
 dotnet test .\Source\DafnyLanguageServer.Test\DafnyLanguageServer.Test.csproj
 ```
 
-It's important to note that you may have to place *z3* in the build directory of the tests. That's `DafnyLanguageServer.Test/bin/Debug/net5.0` and `DafnyLanguageServer.Test/bin/Release/net5.0`, depending on your build settings. Alternatively, you can ensure that `z3/bin`'s directory is accessible from the `PATH` environment variable.
+It's important to note that you may have to place *z3* in the build directory of the tests. That's `DafnyLanguageServer.Test/bin/Debug/net6.0` and `DafnyLanguageServer.Test/bin/Release/net6.0`, depending on your build settings. Alternatively, you can ensure that `z3/bin`'s directory is accessible from the `PATH` environment variable.
