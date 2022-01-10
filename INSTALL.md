@@ -305,6 +305,15 @@ Step to use:
 * `git apply customBoogie.patch`
 * `dotnet build Source/Dafny.sln`
 
+You can then use `git checkout Source/Dafny.sln Source/Directory.Build.props` to return to the version of Boogie that Dafny regularly builds with.
+
+Alternatively, you can build a local checkout of Boogie separately and copy the binaries into the Dafny `Binaries` directory with the `Scripts/use-local-boogie.sh` script:
+* `ln -s <your checkout of Boogie> Source/boogie` (or clone it there directly)
+* `dotnet build Source/Dafny.sln`
+* `Scripts/use-local-boogie.sh`
+
+This can be useful for certain debugging scenarios in which you want to temporarily use a custom Boogie version, because cleaning and rebuilding automatically reverts to the standard version, and because Boogie can then easily be built with different compilation flags than Dafny.
+
 # Running DafnyLanguageServer and DafnyPipeline tests
 
 The tests are in the projects `DafnyLanguageServer.Test` and `DafnyPipeline.Test`. You can either run them through most IDEs or on the command line:
