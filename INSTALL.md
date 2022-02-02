@@ -8,6 +8,7 @@ This page has instructions for installing Dafny:
 * [Installing the tools necessary to build the reference manual](#building-the-reference-manual)
 * [Build against a custom Boogie](#build-against-a-custom-boogie)
 * [Running DafnyLanguageServer and DafnyPipeline Tests](#running-dafnylanguageserver-and-dafnypipeline-tests)
+* [Measuring code coverage of the Dafny implementation](#measuring-code-coverage-of-the-dafny-implementation)
 
 Using an IDE
 ============
