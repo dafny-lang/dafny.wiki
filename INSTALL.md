@@ -358,4 +358,4 @@ coverlet . --target "dotnet" --targetargs "Dafny.dll <dafny CLI arguments>" -f c
 reportgenerator -reports:/path/to/output/coverage.cobertura.xml -targetdir:/path/to/report/directory -reporttypes:HTML
 ```
 
-5. Navigate to `/path/to/report/directoryindex.html` in a browser and enjoy!
+5. Navigate to `/path/to/report/directory/index.html` in a browser and enjoy!
