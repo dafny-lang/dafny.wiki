@@ -329,3 +329,32 @@ dotnet test .\Source\DafnyLanguageServer.Test\DafnyLanguageServer.Test.csproj
 ```
 
 It's important to note that you may have to place *z3* in the build directory of the tests. That's `DafnyLanguageServer.Test/bin/Debug/net6.0` and `DafnyLanguageServer.Test/bin/Release/net6.0`, depending on your build settings. Alternatively, you can ensure that `z3/bin`'s directory is accessible from the `PATH` environment variable.
+
+# Measuring code coverage of the Dafny implementation
+
+We are working towards being able to effectively measure the code coverage of the regression test suite: switching to the xUnit-based LIT test runner was a helpful first step, but we still need to be able to execute multiple test cases with the same .NET process, and/or merge coverage results in CI.
+
+It is fairly straightforward to measure what code is hit when handling a particular set of Dafny files, however. The steps here are the most flexible since they can be used on arbitrary inputs and not just regression test cases, but it's likely possible to get an easier and smoother workflow working within an IDE for test cases - edits welcome!
+
+1. (one time only) Install the `coverlet` and `reportgenerator` .NET tools.
+
+```
+dotnet tool install --global coverlet.console
+dotnet tool install --global dotnet-reportgenerator-globaltool
+```
+
+2. `cd` to the directory containing the Dafny DLLs (either an unzipped release or the `Binaries` directory of a git clone).
+
+3. Invoke the Dafny CLI using the coverlet tool, which will store the raw coverage data to the given file path.
+
+```
+coverlet . --target "dotnet" --targetargs "Dafny.dll <dafny CLI arguments>" -f covertura -o /path/to/output/coverage.cobertura.xml
+```
+
+4. Run the `reportgenerator` tool to create a HTML report from the raw data.
+
+```
+reportgenerator -reports:/path/to/output/coverage.cobertura.xml -targetdir:/path/to/report/directory -reporttypes:HTML
+```
+
+5. Navigate to `/path/to/report/directoryindex.html` in a browser and enjoy!
