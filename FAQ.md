@@ -58,7 +58,7 @@ method test()
 
 Dafny complains that it cannot verify the postcondition. But this is logically obvious! Just plug in `0` for `x` in the precondition to get `P(0) && Q(0)`, which implies the postcondition `Q(0)`.
 
-Dafny cannot verify this method because of our choice of triggers. Since the postcondition mentions only Q(0), and nothing about `P`, but the quantifier is triggered only by `P`, Dafny will never instantiate the precondition.
+Dafny cannot verify this method because of our choice of triggers. Since the postcondition mentions only `Q(0)`, and nothing about `P`, but the quantifier is triggered only by `P`, Dafny will never instantiate the precondition.
 
 We can fix this method by adding the seemingly-useless assertion
 
