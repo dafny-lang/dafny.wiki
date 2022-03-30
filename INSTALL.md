@@ -21,7 +21,7 @@ For most users, we recommend using Dafny with VS Code, which has an easy install
 ## Visual Studio Code
 
 0. Install [Visual Studio Code](https://code.visualstudio.com/)
-1. If you are on a Mac or Linux, install .NET 5.0, as described under those platforms below.  
+1. If you are on a Mac or Linux, install .NET 6.0, as described under those platforms below.  
 2. In Visual Studio Code, press `Ctrl+P` (or `⌘P` on a Mac), and enter `ext install dafny-lang.ide-vscode`.
 3. If you open a `.dfy` file, Dafny VSCode will offer to download and install the latest Dafny. You can also browse extensions: 
   ![vs-code-dafny-2 0 1-install](https://user-images.githubusercontent.com/3601079/141353551-5cb5e23b-5536-47be-ba17-e5af494b775c.gif)
@@ -55,7 +55,7 @@ install the correct dependencies for the desired language.
 
 To install Dafny on your own machine, 
 
-* Install (if not already present) .NET Core 5.0: `https://dotnet.microsoft.com/download/dotnet/5.0`
+* Install (if not already present) .NET Core 6.0: `https://dotnet.microsoft.com/download/dotnet/6.0`
 * download the windows zip file from the [releases page](https://github.com/dafny-lang/dafny/releases/latest) and **save** it to your disk. 
 * Then, **before you open or unzip it**, right-click on it and select Properties; at the bottom of the dialog, click the **Unblock** button and then the OK button. 
 * Now, open the zip file and copy its contents into a directory on your machine. (You can now delete the zip file.)
@@ -67,7 +67,7 @@ Then:
 ## Linux (Binary)
 
 To install a binary installation of dafny on Linux (e.g., Ubuntu), do the following:
-* Install .NET 5.0. See: `https://docs.microsoft.com/dotnet/core/install/linux` or `sudo apt install dotnet-sdk-5.0`
+* Install .NET 6.0. See: `https://docs.microsoft.com/dotnet/core/install/linux` or `sudo apt install dotnet-sdk-6.0`
 * Install the Linux binary version of Dafny, from `https://github.com/dafny-lang/dafny/releases/latest`
 * Unzip the downloaded file in a (empty) location of your choice
 
@@ -81,7 +81,7 @@ After the compiler dependencies are installed, you can run a quick test of the i
 ## Mac (Binary)
 
 To install a binary installation of dafny on Mac OS, do the following:
-* Install .NET 5.0: `brew install dotnet-sdk` or from `https://docs.microsoft.com/dotnet/core/install/macos`
+* Install .NET 6.0: `brew install dotnet-sdk` or from `https://docs.microsoft.com/dotnet/core/install/macos`
 * Install the Mac binary version of Dafny, from `https://github.com/dafny-lang/dafny/releases/latest`
 * Unzip the downloaded file in a (empty) location of your choice ($INSTALL)
 * cd into the installation directory (`$INSTALL/dafny`) and run `xattr -d com.apple.quarantine *.dylib dafny DafnyServer *.dll z3/bin/z3`
