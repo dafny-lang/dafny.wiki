@@ -138,12 +138,16 @@ Dafny can't prove that `LeftShiftMinusBv64Hard` is correct because its
 v << (64 - (i as bv8))`. This is equivalent to the following more
 complex expression:
 
-    v << ((64 - i) as bv64) == v << ((64 - i as bv8) as bv64)
+```dafny
+v << ((64 - i) as bv64) == v << ((64 - i as bv8) as bv64)
+```
 
 This, in turn, amounts to proving that the right hand sides of the
 shifts are equivalent:
 
-    (64 - i) as bv64 == (64 - i as bv8) as bv64
+```dafny
+(64 - i) as bv64 == (64 - i as bv8) as bv64
+```
 
 This involves casting `i` to `bv8` _and_ to `bv64` and reasoning about
 the relationship between them. Due to the computationally intensive
