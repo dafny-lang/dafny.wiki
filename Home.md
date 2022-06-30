@@ -20,7 +20,7 @@ Make sure to check out the [Dafny tutorial](https://github.com/dafny-lang/dafny/
 * [Proving termination by decreasing Repr](https://github.com/dafny-lang/dafny/wiki/Proving-termination-by-decreasing-Repr)
 * [Modeling External State Correctly](https://github.com/dafny-lang/dafny/wiki/Modeling-External-State-Correctly)
 * [Investigating slow verification performance](https://github.com/dafny-lang/dafny/wiki/Investigating-slow-verification-performance)
-* [Proving properties about integers and bit vectors together](https://github.com/dafny-lang/Bit-Vector-Cookbook)
+* [Proving properties about integers and bit vectors together](https://github.com/dafny-lang/dafny/wiki/Bit-Vector-Cookbook)
 
 ### Development of the Dafny tool
 
