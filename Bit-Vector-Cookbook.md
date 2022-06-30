@@ -1,16 +1,17 @@
-Dafny supports both integers (`int`, `nat`, and their subtypes) and bit
-vectors (`bv<n>` for any natural `<n>`). While it can successfully prove
-many complex properties in either domain in isolation, properties that
-involve the interaction between integers and bit vectors are typically
-more difficult to prove.
+Dafny supports both integers and bit vectors. While it can successfully
+prove many complex properties in either domain in isolation, properties
+that involve the interaction between integers and bit vectors are
+typically more difficult to prove. In the following, I'll use the term
+"integer type" to refer to `int`, `nat`, and any subtype or `newtype`
+based on either. And I'll use the term "bit vector type" to refer to
+`bv<n>` for any natural number `<n>`.
 
-To be concrete, conversion between integers and bitvectors shows up in
-Dafny in the form `x as bv<n>`, when the type of `x` is `int` or a
-subype of `int`, or in the form `x as T` where the type of `x` is a bit
-vector type and `T` is `int` or a subtype of `int`. It also occasionally
-shows up implicitly, such as with shifting operations: `v << i`, where
-`v` is a bit vector and `i` is an integer, implictly casts `i` to the
-type of `v`.
+To be concrete, conversion between integers and bit vectors shows up in
+Dafny in the form `x as bv<n>`, when `x` of of integer type, or in the
+form `x as T` where `x` is of bit vector type and `T` is of integer
+type. It also occasionally shows up implicitly, such as with shifting
+operations: `v << i`, where `v` is a bit vector and `i` is an integer,
+implictly casts `i` to the type of `v`.
 
 This page describes a set of techniques to help make proofs involving
 both bit vectors an integers more likely to be successful.
@@ -79,7 +80,7 @@ Putting this together into a complete example, Dafny has trouble
 verifying the following lemma:
 
 ```dafny
-const Half: bv128 := 0xffff_ffff_ffff_ffff;
+const Half: bv128 := 0xffff_ffff_ffff_ffff
 
 lemma MaskedCommLShiftUpCastNat(v: bv64, idx: nat)
   requires idx <= 64
@@ -190,7 +191,7 @@ This can be declared as an external function (or method) in Dafny that
 works over integers.
 
 ```dafny
-newtype {:nativeType "int"} int32 = x | -0x8000_0000 <= x <= 0x7fff_ffff
+newtype {:nativeType "int"} int32 = x | -0x8000_0000 <= x < 0x8000_0000
 function {:extern "Inc"} IncInt(x: int32): int32
 ```
 
