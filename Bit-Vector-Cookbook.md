@@ -1,5 +1,3 @@
-# Bit Vector cookbook
-
 Dafny supports both integers (`int`, `nat`, and their subtypes) and bit
 vectors (`bv<n>` for any natural `<n>`). While it can successfully prove
 many complex properties in either domain in isolation, properties that
