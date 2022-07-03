@@ -349,7 +349,7 @@ dotnet tool install --global dotnet-reportgenerator-globaltool
 3. Invoke the Dafny CLI using the coverlet tool, which will store the raw coverage data to the given file path.
 
 ```
-coverlet . --target "dotnet" --targetargs "Dafny.dll <dafny CLI arguments>" -f covertura -o /path/to/output/coverage.cobertura.xml
+coverlet . --target "dotnet" --targetargs "Dafny.dll <dafny CLI arguments>" -f cobertura -o /path/to/output/coverage.cobertura.xml
 ```
 
 4. Run the `reportgenerator` tool to create a HTML report from the raw data.
