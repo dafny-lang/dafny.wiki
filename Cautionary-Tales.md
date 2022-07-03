@@ -66,7 +66,7 @@ method test(n: nat) returns (res: Option<nat>)
 }
 ```
 
-And if we further clarify it by using that `P1 ==> P2 ==> P3` is equivalent to `P1 && P2 ==> P3`, we get
+And if we further clarify it by using that `P1 ==> P2 ==> P3` is equivalent to `(P1 && P2) ==> P3`, we get
 
 ```
 method test(n: nat) returns (res: Option<nat>)
