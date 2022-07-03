@@ -7,7 +7,7 @@ based on either. And I'll use the term "bit vector type" to refer to
 `bv<n>` for any natural number `<n>`.
 
 To be concrete, conversion between integers and bit vectors shows up in
-Dafny in the form `x as bv<n>`, when `x` of of integer type, or in the
+Dafny in the form `x as bv<n>`, when `x` is of integer type, or in the
 form `x as T` where `x` is of bit vector type and `T` is of integer
 type. It also occasionally shows up implicitly, such as with shifting
 operations: `v << i`, where `v` is a bit vector and `i` is an integer,
