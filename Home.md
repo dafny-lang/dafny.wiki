@@ -11,7 +11,7 @@ Make sure to check out the [Dafny tutorial](https://github.com/dafny-lang/dafny/
 
 ### Best practices
 
-* [Style Guide](https://github.com/dafny-lang/dafny/blob/master/docs/StyleGuide/Style-Guide.md)
+* [Style Guide](https://dafny.org/dafny/StyleGuide/Style-Guide)
 * [Cautionary Tales](https://github.com/dafny-lang/dafny/wiki/Cautionary-Tales)
 
 ### How-tos
