@@ -135,7 +135,7 @@ For [z3](https://github.com/Z3Prover/z3), do the following:
 To run Dafny on a particular file:
 - Right-click the project `DafnyDriver`, and set as startup project
 - Click Debug > DafnyDriver Debug properties...
-- In the textarea "Application arguments", write the path to the file you would like to run Dafny on, e.g. `"..\..\Test.dfy"` with the double quotes, if the file `Test.dfy` is next to the `dafny` folder, and save
+- In the text area "Application arguments", write the path to the file you would like to run Dafny on, e.g. `"..\..\Test.dfy"` with the double quotes, if the file `Test.dfy` is next to the `dafny` folder, and save
 - Now, press F5 to compile Dafny and run it on the specified file.
 
 To run the integration tests, go to `dafny/Source/IntegrationTests` and run `dotnet test -v:n`. 
