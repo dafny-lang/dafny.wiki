@@ -1,3 +1,8 @@
+Update: This page describes testing with the `lit` tool. The project is moving to testing with an xUnit system, which is described 
+[here](https://github.com/dafny-lang/dafny/tree/master/Test#readme). The lit-based testing mechanism may be disabled in the future.
+
+------------------------
+
 We use the [LLVM integrated tester (lit)](https://llvm.org/docs/CommandGuide/lit.html) to test Dafny.
 
 Dafny's test suite is located in the `Test` directory.
