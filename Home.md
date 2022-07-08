@@ -4,6 +4,8 @@ This Wiki contains specific and in-depth information on working with Dafny.
 
 Make sure to check out the [Dafny tutorial](https://github.com/dafny-lang/dafny/blob/master/docs/OnlineTutorial/guide.md) for a more general introduction to Dafny.
 
+## Using Dafny
+
 ### Setup
 
 * [INSTALL](https://github.com/dafny-lang/dafny/wiki/INSTALL)
@@ -22,7 +24,7 @@ Make sure to check out the [Dafny tutorial](https://github.com/dafny-lang/dafny/
 * [Investigating slow verification performance](https://github.com/dafny-lang/dafny/wiki/Investigating-slow-verification-performance)
 * [Proving properties about integers and bit vectors together](https://github.com/dafny-lang/dafny/wiki/Bit-Vector-Cookbook)
 
-### Development of the Dafny tool
+## Developing the Dafny tool
 
 * [Running Dafny's test suite](https://github.com/dafny-lang/dafny/wiki/Running-Dafny's-test-suite)
 * [JetBrains Rider FAQ](https://github.com/dafny-lang/dafny/wiki/JetBrains-Rider-FAQ)
