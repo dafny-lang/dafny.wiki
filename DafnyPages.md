@@ -1,4 +1,4 @@
-# Writing a previewing Dafny on-line user documentation
+# Writing and previewing Dafny on-line user documentation
 
 Dafny on-line documentation is available to users at https://dafny.org.
 Dafny documentation for developers is on this wiki.
