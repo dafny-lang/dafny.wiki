@@ -13,7 +13,7 @@ The user-facing pages are written in GitHub markdown. GitHub only renders them a
 
 - The project workflow is for individual contributors to have their own (team-visible) fork of dafny-lang/dafny.git, from which PRs are created. For a developer named "you", this repo is typically automatically named "you/dafny" (and is at GitHub.com/you/dafny
 
-- Make sure that the branch on which you are editing the markdown pages has been pushed to the GitHub repo (the mirror of the local repo in which you are editing)
+- Make sure that the branch on which you are editing the markdown pages has been pushed to the GitHub repo (the mirror of the local repo in which you are editing) so that the remote copy of the branch exists
 
 - In the Settings menu for the "you/dafny" repo, on the "Pages" pane (see the list of panes in the sidebar), make these settings under Source:
    - set the branch to whatever branch you are doing your edits on (so you may change this from time to time)
@@ -21,3 +21,5 @@ The user-facing pages are written in GitHub markdown. GitHub only renders them a
    - The theme should be set to "Minima"
 
 - The rendered HTML pages are visible at "you.github.io/dafny". Changes will be visible once they are pushed via "git push". There can be some delay while the GitHub server realizes there are changes and rerenders the pages.
+
+- When you are satisfied with your edits, then make the usual PR and have them reviewed by a teammate.
