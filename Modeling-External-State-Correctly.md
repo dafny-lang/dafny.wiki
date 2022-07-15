@@ -147,9 +147,9 @@ class {:extern} StringMap {
 ```
 
 A good way to catch such problems early is to use *module refinement* to provide a dummy implementation of each extern class to check if the specs we're assuming are feasible. 
-We put the `StringMap` into a module called `Externs` (or any other name we choose), and we create an additional module `Externs_Feasability` which *refines* `Externs`.
+We put the `StringMap` into a module called `Externs` (or any other name we choose), and we create an additional module `Externs_Feasibility` which *refines* `Externs`.
 That is, it has to have all definitions of `Externs`, but may strengthen the specifications (in our case it will not do any strengthening, but just provide implementations).
-We do this in a file called `externalState_feasability.dfy` (which does not depend on the previous code snippets):
+We do this in a file called `externalState_feasibility.dfy` (which does not depend on the previous code snippets):
 
 ```
 module {:extern "Lib"} Lib {
@@ -165,7 +165,7 @@ module {:extern "Externs"} Externs {
         function {:extern} content(): map<string, string>
             // If I forget the reads clause here, I will get
             // "insufficient reads clause to read field"
-            // in the implementation in Externs_Feasability
+            // in the implementation in Externs_Feasibility
             reads this
 
         constructor {:extern} ()
@@ -174,14 +174,14 @@ module {:extern "Externs"} Externs {
         method {:extern} Put(key: string, value: string)
             // If I forget the modifies clause here, I will get
             // "assignment may update an object not in the enclosing context's
-            // modifies clause" in the implementation in Externs_Feasability
+            // modifies clause" in the implementation in Externs_Feasibility
             modifies this
             ensures this.content() == old(this.content())[key := value]    
 
         function method {:extern} Get(key: string): (r: Result<string>)
             // If I forget the reads clause here, I will get
             // "insufficient reads clause to read field"
-            // in the implementation in Externs_Feasability
+            // in the implementation in Externs_Feasibility
             reads this
             ensures
                 match r
@@ -192,7 +192,7 @@ module {:extern "Externs"} Externs {
     }
 }
 
-module Externs_Feasability refines Externs {
+module Externs_Feasibility refines Externs {
     class StringMap {
         var private_content: map<string, string>
         function content(): map<string, string> { private_content }
@@ -204,7 +204,7 @@ module Externs_Feasability refines Externs {
         }
 
         method Put(key: string, value: string) {
-            print "Externs_Feasability.StringMap.Put is called\n";
+            print "Externs_Feasibility.StringMap.Put is called\n";
             this.private_content := this.private_content[key := value];
         }
     }
@@ -212,8 +212,8 @@ module Externs_Feasability refines Externs {
 
 module Program {
     // uncomment import below if you want to check that all methods
-    // have a feasability check (need to compile to C# to detect missing ones)
-    //import opened Externs_Feasability
+    // have a feasibility check (need to compile to C# to detect missing ones)
+    //import opened Externs_Feasibility
     import opened Externs
 
     method Main() {
@@ -228,7 +228,7 @@ module Program {
 ```
 
 When trying to implement `StringMap.content`, `StringMap.Get`, and `StringMap.Put` in Dafny, we will get errors if we forgot the `reads` clauses or `modifies` clauses, and if we had added a postcondition which is always `false`, we would notice because we wouldn't be able to prove the postcondition.
-Note that `Externs_Feasability.StringMap` inherits the specifications of `Externs.StringMap`, so we don't have to write them down again (unless we wanted to strengthen them).
+Note that `Externs_Feasibility.StringMap` inherits the specifications of `Externs.StringMap`, so we don't have to write them down again (unless we wanted to strengthen them).
 
 So now our assumptions about the external functions can still be wrong, but at least we know that they are not contradictory, because we have given an implementation in Dafny which satisfies them.
 
@@ -267,18 +267,18 @@ namespace Externs {
 }
 ```
 
-If we run `dafny externalState_feasability.dfy StringMap.cs /compile:3` it verifies, compiles and runs the program, and prints
+If we run `dafny externalState_feasibility.dfy StringMap.cs /compile:3` it verifies, compiles and runs the program, and prints
 
 ```
 Dafny 2.3.0.10506
 
 Dafny program verifier finished with 7 verified, 0 errors
-Compiled program written to externalState_feasability.cs
+Compiled program written to externalState_feasibility.cs
 Running...
 
 C# Externs.StringMap.Put is called
 testvalue
 ```
 
-A final minor note: We actually have to also compile our program to C# using the `_Feasability` module, because otherwise, if we forget to implement a method in the `_Feasibility` module, Dafny does not complain, because the method was declared external in the original module, so we wouldn't notice that we forgot a feasibility check.
-Compiling the program to C# using the `_Feasability` module catches this, because the Dafny to C# compiler will complain that a method is missing.
+A final minor note: We actually have to also compile our program to C# using the `_Feasibility` module, because otherwise, if we forget to implement a method in the `_Feasibility` module, Dafny does not complain, because the method was declared external in the original module, so we wouldn't notice that we forgot a feasibility check.
+Compiling the program to C# using the `_Feasibility` module catches this, because the Dafny to C# compiler will complain that a method is missing.
