@@ -22,4 +22,7 @@ The user-facing pages are written in GitHub markdown. GitHub only renders them a
 
 - The rendered HTML pages are visible at "you.github.io/dafny". Changes will be visible once they are pushed via "git push". There can be some delay while the GitHub server realizes there are changes and re-renders the pages. You can watch github.com/you/dafny/actions for runs of an implicit workflow called "pages build and deployment".
 
+- *If there is an error in rendering your pages*, it will appear as if nothing has changed or the server is being very slow about refreshing the new content. To see any rendering errors, look at the `Actions` page of your fork (GitHub.com/you/dafny/actions). You will see there if the latest build action is in progress, successful or failed. If it failed, you can select it to see the errors. 
+For example, a common error that causes a failed build is omitting a newly created file from git's add/commit/push. 
+
 - When you are satisfied with your edits, then make the usual PR and have them reviewed by a teammate. Feel free to include a link to "you.github.io/dafny" so reviewers can review the fully-rendered changes as well!
