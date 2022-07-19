@@ -15,6 +15,8 @@ The user-facing pages are written in GitHub markdown. GitHub only renders them a
 
 - Make sure that the branch on which you are editing the markdown pages has been pushed to the GitHub repo (the mirror of the local repo in which you are editing) so that the remote copy of the branch exists.
 
+- If you make edits that should change section numbering, run `make numbers` in docs/DafnyRef and commit the result before pushing the edits.
+
 - In the Settings menu for the "you/dafny" repo, on the "Pages" pane (see the list of panes in the sidebar), make these settings under Source:
    - set the branch to whatever branch you are doing your edits on (so you may change this from time to time)
    - set the folder to /docs
