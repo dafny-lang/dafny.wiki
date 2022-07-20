@@ -1,6 +1,8 @@
 Welcome to the Dafny wiki!
 
-This Wiki contains specific and in-depth information on working with Dafny.
+This Wiki contains specific and in-depth information on working with Dafny, specifically for those developing Dafny.
+
+User information about Dafny (tutorials, FAQs, reference materials, etc.) are at [dafny.org](https://dafny.org).
 
 Make sure to check out the [Dafny tutorial](https://github.com/dafny-lang/dafny/blob/master/docs/OnlineTutorial/guide.md) for a more general introduction to Dafny.
 
