@@ -7,8 +7,6 @@ This page has instructions for installing Dafny:
 * [Installing the tools necessary to compile to other languages](#compiling-dafny)
 * [Installing the tools necessary to build the reference manual](#building-the-reference-manual)
 * [Build against a custom Boogie](#build-against-a-custom-boogie)
-* [Running DafnyLanguageServer and DafnyPipeline Tests](#running-dafnylanguageserver-and-dafnypipeline-tests)
-* [Measuring code coverage of the Dafny implementation](#measuring-code-coverage-of-the-dafny-implementation)
 
 Using an IDE
 ============
@@ -315,47 +313,3 @@ Alternatively, you can build a local checkout of Boogie separately and copy the 
 
 This can be useful for certain debugging scenarios in which you want to temporarily use a custom Boogie version, because cleaning and rebuilding automatically reverts to the standard version, and because Boogie can then easily be built with different compilation flags than Dafny.
 
-# Running DafnyLanguageServer and DafnyPipeline tests
-
-The tests are in the projects `DafnyLanguageServer.Test` and `DafnyPipeline.Test`. You can either run them through most IDEs or on the command line:
-
-* **IDE**: For example, in Visual Studio you can open the *Test Explorer* view:
-This view allows you to run (and debug) the whole test suite using the *Play* button or individual tests by right-clicking them.
-
-![image](https://user-images.githubusercontent.com/18049310/144995954-d07e15b6-30f0-440a-a816-066c2942df1c.png)
-
-* **Command line**: You can also execute the tests through the command line:
-```sh
-dotnet test .\Source\DafnyLanguageServer.Test\DafnyLanguageServer.Test.csproj
-```
-
-It's important to note that you may have to place *z3* in the build directory of the tests. That's `DafnyLanguageServer.Test/bin/Debug/net6.0` and `DafnyLanguageServer.Test/bin/Release/net6.0`, depending on your build settings. Alternatively, you can ensure that `z3/bin`'s directory is accessible from the `PATH` environment variable.
-
-# Measuring code coverage of the Dafny implementation
-
-We are working towards being able to effectively measure the code coverage of the regression test suite: switching to the xUnit-based LIT test runner was a helpful first step, but we still need to be able to execute multiple test cases with the same .NET process, and/or merge coverage results in CI.
-
-It is fairly straightforward to measure what code is hit when handling a particular set of Dafny files, however. The steps here are the most flexible since they can be used on arbitrary inputs and not just regression test cases, but it's likely possible to get an easier and smoother workflow working within an IDE for test cases - edits welcome!
-
-1. (one time only) Install the `coverlet` and `reportgenerator` .NET tools.
-
-```
-dotnet tool install --global coverlet.console
-dotnet tool install --global dotnet-reportgenerator-globaltool
-```
-
-2. `cd` to the directory containing the Dafny DLLs (either an unzipped release or the `Binaries` directory of a git clone).
-
-3. Invoke the Dafny CLI using the coverlet tool, which will store the raw coverage data to the given file path.
-
-```
-coverlet . --target "dotnet" --targetargs "Dafny.dll <dafny CLI arguments>" -f cobertura -o /path/to/output/coverage.cobertura.xml
-```
-
-4. Run the `reportgenerator` tool to create a HTML report from the raw data.
-
-```
-reportgenerator -reports:/path/to/output/coverage.cobertura.xml -targetdir:/path/to/report/directory -reporttypes:HTML
-```
-
-5. Navigate to `/path/to/report/directory/index.html` in a browser and enjoy!
