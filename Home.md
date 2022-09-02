@@ -28,7 +28,8 @@ Make sure to check out the [Dafny tutorial](https://github.com/dafny-lang/dafny/
 
 ## Developing the Dafny tool
 
-* [Running Dafny's test suite](https://github.com/dafny-lang/dafny/wiki/Running-Dafny's-test-suite)
+* [Setting up a development copy of Dafny](Setting-up-a-development-copy-of-Dafny)
+* [Running Dafny's test suite](Running-Dafny's-test-suite)
 * [Writing and previewing user-facing web pages](DafnyPages)
 * [JetBrains Rider FAQ](https://github.com/dafny-lang/dafny/wiki/JetBrains-Rider-FAQ)
 * [Building against a custom Boogie](https://github.com/dafny-lang/dafny/wiki/INSTALL#build-against-a-custom-boogie)
