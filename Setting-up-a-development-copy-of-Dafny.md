@@ -8,4 +8,4 @@ These are steps to make a personal fork of the Dafny project from which you can 
    - Commit changes and push them to your personal fork of Dafny.
    - Then, on the [Dafny pull requests page](https://github.com/dafny-lang/dafny/pulls), create a new PR (pull request) and request a review from a Dafny core team member.
    - After iteration on comments from the reviewer, and approval by that reviewer, and successfully passing all of the
-CI tests (which are run automatically), you will be permitted by Github to merge the PR. You do that on the PR page for your pull request.
+CI tests (which are run automatically), you will be permitted by GitHub to merge the PR. You do that on the PR page for your pull request.
