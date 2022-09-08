@@ -119,10 +119,13 @@ First, install the following external dependencies:
 -   [Code contract extension](https://visualstudiogallery.msdn.microsoft.com/1ec7db13-3363-46c9-851f-1ce455f66970)
 -   [NUnit test adapter](https://visualstudiogallery.msdn.microsoft.com/6ab922d0-21c0-4f06-ab5f-4ecd1fe7175d)
 -   [Python 3](https://www.python.org/downloads/) which should come bundled with [pip](http://pip.readthedocs.org/en/stable/installing/), or manually install pip.
--   To install pre-commit checks to verify the style of C# files, run:
+
+To install pre-commit checks to verify the style of C# files, run:
+
     - `pip install pre-commit`
     - `pre-commit install`
-    - If you had any pre-commit scripts before, [follow these steps](https://github.com/dafny-lang/dafny/wiki/INSTALL#keeping-existing-pre-commit-hooks-when-building-from-source) to keep them.
+
+If you had any pre-commit scripts before, [follow these steps](https://github.com/dafny-lang/dafny/wiki/INSTALL#keeping-existing-pre-commit-hooks-when-building-from-source) to keep them.
 
 Second, clone the Dafny source code.
 
@@ -161,8 +164,10 @@ Make sure you [install all the dependencies](#compiling-dafny) to compile Dafny 
        make exe
 
 To install pre-commit checks to verify the style of the source code, perform
+
        pip3 install pre-commit
        pre-commit install
+
 If you had any pre-commit scripts before, [follow these steps](https://github.com/dafny-lang/dafny/wiki/INSTALL#keeping-existing-pre-commit-hooks-when-building-from-source) to keep them.
 
 2. Install Z3 version 4.8.5 (not the most recent version of Z3)
@@ -199,9 +204,12 @@ The tests take a while, depending on your machine, but emit progress output.
 
        git clone https://github.com/dafny-lang/dafny.git --recurse-submodules
        cd dafny
+       make exe
+
+To install pre-commit checks to verify the style of the source code, perform
+
        brew install pre-commit
        pre-commit install
-       make exe
 
 If you had any pre-commit scripts before, [follow these steps](https://github.com/dafny-lang/dafny/wiki/INSTALL#keeping-existing-pre-commit-hooks-when-building-from-source) to keep them.
 
