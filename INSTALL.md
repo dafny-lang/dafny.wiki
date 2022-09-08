@@ -159,9 +159,10 @@ Make sure you [install all the dependencies](#compiling-dafny) to compile Dafny 
        git clone https://github.com/dafny-lang/dafny.git --recurse-submodules
        cd dafny
        make exe
+
+To install pre-commit checks to verify the style of the source code, perform
        pip3 install pre-commit
        pre-commit install
-
 If you had any pre-commit scripts before, [follow these steps](https://github.com/dafny-lang/dafny/wiki/INSTALL#keeping-existing-pre-commit-hooks-when-building-from-source) to keep them.
 
 2. Install Z3 version 4.8.5 (not the most recent version of Z3)
