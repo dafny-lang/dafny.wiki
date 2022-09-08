@@ -122,8 +122,8 @@ First, install the following external dependencies:
 
 To install pre-commit checks to verify the style of C# files, run:
 
-    - `pip install pre-commit`
-    - `pre-commit install`
+    pip install pre-commit
+    pre-commit install
 
 If you had any pre-commit scripts before, [follow these steps](https://github.com/dafny-lang/dafny/wiki/INSTALL#keeping-existing-pre-commit-hooks-when-building-from-source) to keep them.
 
