@@ -124,7 +124,7 @@ with git commands and concepts is helpful.
    These instructions currently involve the following command:
 
    ```
-  brew bump-formula-pr \
+   brew bump-formula-pr \
     --url <source .tar.gz for the release> \
     --sha256 <sha256 of the source .tar.gz for the release>
    ```
