@@ -1,5 +1,3 @@
-# Preparing a new Dafny release
-
 ## Making a new Github release
 
 0. Check that there are no open issues with the `release-blocker` label:
