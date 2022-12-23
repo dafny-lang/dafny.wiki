@@ -247,56 +247,6 @@ To keep any previous pre-commit hooks along with the new hook:
 
 # Compiling Dafny
 
-By default, Dafny compiles to .NET. If you want to compile to other languages, make sure you
-have the appropriate dependencies installed (see below) and then use the `/compileTarget:` flag.
-
-Note, the tests in the `Test/comp` folder run the Dafny compiler to produce code for .NET, Java,
-JavaScript, and Go. If you don't have all the dependencies installed, many tests will fail.
-
-To set up Dafny to compile to JavaScript (node.js):
-* Install node.js from [https://nodejs.org/en/download](https://nodejs.org/en/download) or
-   * Linux: `sudo apt install nodejs npm` and make sure `node` and `npm` are on your path
-   * Mac: `brew install node`
-* Install the bignumber.js package (see https://github.com/MikeMcl/bignumber.js) by running:
-  `npm install bignumber.js` inside the main `dafny/` directory. (Note the `.js` suffix in this package name.)
-
-To set up Dafny to compile to Go:
-* Install Go from [https://golang.org/dl](https://golang.org/dl) or
-   * Linux: `sudo apt install golang`
-   * Mac: `brew install golang`
-* Make sure `go` is on your path
-
-To set up Dafny to compile to Java:
-* Install Java (at least Java 8) from https://www.oracle.com/java/technologies/javase-downloads.html
-  or install Amazon Corretto from https://docs.aws.amazon.com/corretto/latest/corretto-11-ug/what-is-corretto-11.html
-  (see the platform-specific links on the left of that page)
-* Install [gradle](https://gradle.org/) or, on a Mac, `brew install gradle`
-
-Dafny's command-line option `/compile:3` verifies, compiles, and runs your program. It works
-with any compilation target. If you want to do some of these steps manually (say, for a
-verifying program named `MyProgram.dfy` that has a `Main` method), here's how:
-* To separately compile and run your program for .NET:
-  - `dafny MyProgram.dfy`
-  - `MyProgram.exe`
-* Dafny can also output your .NET-compiled program as a C# program, which you can then
-  compile yourself:
-  - `dafny /spillTargetCode:1 MyProgram.dfy`
-  - See the generated `MyProgram.cs` file for how to invoke `csc` on `MyProgram.cs`
-* To separately compile and run your program for JavaScript:
-  - `dafny /compileTarget:js /spillTargetCode:1 MyProgram.dfy`
-  - `node MyProgram.js`
-* To separately compile and run your program for Go:
-  - `dafny /compileTarget:go MyProgram.dfy`
-  - This creates a folder `MyProgram-go` with the target files. You must set the `GOPATH`
-    to point to this folder, and Go insists that the path you give is an absolute path
-    (including the `C:` on Windows).
-  - After setting `GOPATH`, do `go run MyProgram-go/src/MyProgram.go`
-* To separately compile and run your program for Java:
-  - If you are compiling dafny from source, make sure the Java runtime library is built. This should be done automatically by building the
-    C# `DafnyRuntime` project, so just double-check that the `${DAFNY}/Binaries/DafnyRuntime.jar` exists.
-  - `dafny /compileTarget:java MyProgram.dfy`
-  - `java MyProgram ${DAFNY}/Binaries/DafnyRuntime.jar`
-
 
 # Building the reference manual
 
