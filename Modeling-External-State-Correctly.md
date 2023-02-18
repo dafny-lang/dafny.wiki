@@ -61,7 +61,7 @@ The only way to make a variable readonly is to turn it into a function, so we ca
 
 ```
 class {:extern} StringMap {
-    function {:extern} content(): map<string, string> 
+    ghost function {:extern} content(): map<string, string> 
     constructor {:extern} ()
         ensures this.content() == map[]
     method {:extern} Put(key: string, value: string)
@@ -70,7 +70,8 @@ class {:extern} StringMap {
 }
 ```
 
-Note that we don't need to annotate the function with `ghost`, because functions are `ghost` by default.
+The function is annotated as `ghost`, because it is modeling state, for the purpose of verification; 
+it is not state that is compiled into the final execution.
 Putting the `{:extern}` annotation on `content()` is a bit confusing, because there won't be any function called `content` in the C# code, it's only used for specification purposes. The reason we have to put this annotation is that otherwise the Dafny to C# compiler would complain that `content()` has no body.
 
 But now, the test from before passes again:
@@ -95,13 +96,13 @@ So we just add `reads this` to `content()`, and to make the example more interes
 
 ```
 class {:extern} StringMap {
-    function {:extern} content(): map<string, string> reads this
+    ghost function {:extern} content(): map<string, string> reads this
     constructor {:extern} ()
         ensures this.content() == map[]
     method {:extern} Put(key: string, value: string)
         modifies this
         ensures this.content() == old(this.content())[key := value]    
-    function method {:extern} Get(key: string): (r: Result<string>)
+    function {:extern} Get(key: string): (r: Result<string>)
         ensures
             match r
             case Success(value) => key in content() && content()[key] == value
@@ -131,13 +132,13 @@ So finally, this is how to specify the class correctly:
 
 ```
 class {:extern} StringMap {
-    function {:extern} content(): map<string, string> reads this
+    ghost function {:extern} content(): map<string, string> reads this
     constructor {:extern} ()
         ensures this.content() == map[]
     method {:extern} Put(key: string, value: string)
         modifies this
         ensures this.content() == old(this.content())[key := value]    
-    function method {:extern} Get(key: string): (r: Result<string>)
+    function {:extern} Get(key: string): (r: Result<string>)
         reads this
         ensures
             match r
@@ -178,7 +179,7 @@ module {:extern "Externs"} Externs {
             modifies this
             ensures this.content() == old(this.content())[key := value]    
 
-        function method {:extern} Get(key: string): (r: Result<string>)
+        function {:extern} Get(key: string): (r: Result<string>)
             // If I forget the reads clause here, I will get
             // "insufficient reads clause to read field"
             // in the implementation in Externs_Feasibility
@@ -195,9 +196,9 @@ module {:extern "Externs"} Externs {
 module Externs_Feasibility refines Externs {
     class StringMap {
         var private_content: map<string, string>
-        function content(): map<string, string> { private_content }
+        ghost function content(): map<string, string> { private_content }
 
-        function method Get(key: string): (r: Result<string>) {
+        function Get(key: string): (r: Result<string>) {
             if key in private_content 
             then Success(private_content[key]) 
             else Failure("key not found")
@@ -267,7 +268,7 @@ namespace Externs {
 }
 ```
 
-If we run `dafny externalState_feasibility.dfy StringMap.cs /compile:3` it verifies, compiles and runs the program, and prints
+If we run `dafny run externalState_feasibility.dfy --input StringMap.cs` it verifies, compiles and runs the program, and prints
 
 ```
 Dafny 2.3.0.10506
