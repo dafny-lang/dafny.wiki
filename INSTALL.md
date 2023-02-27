@@ -79,7 +79,14 @@ After the compiler dependencies are installed, you can run a quick test of the i
 ## Mac (Binary)
 
 To install a binary installation of dafny on Mac OS, do the following:
-* Install .NET 6.0: `brew install dotnet-sdk` or from `https://docs.microsoft.com/dotnet/core/install/macos`
+* Install .NET 6.0, either from Homebrew or the official MacOS installer.
+  * For Homebrew:
+    * `brew install dotnet@6`
+    * `export PATH="/usr/local/opt/dotnet@6/bin:$PATH"` for Intel machines, or `export PATH="/opt/homebrew/opt/dotnet@6/bin:$PATH"` for ARM machines.
+    * `export DOTNET_ROOT="/usr/local/opt/dotnet@6/libexec"` for Intel machines, or `export DOTNET_ROOT="/opt/homebrew/opt/dotnet@6/libexec"` for ARM machines.
+  * For the official installer:
+    * Download `.pkg` file from https://dotnet.microsoft.com/en-us/download
+    * Open `.pkg` file and install
 * Install the Mac binary version of Dafny, from `https://github.com/dafny-lang/dafny/releases/latest`
 * Unzip the downloaded file in a (empty) location of your choice ($INSTALL)
 * cd into the installation directory (`$INSTALL/dafny`) and run `xattr -d com.apple.quarantine *.dylib dafny DafnyServer *.dll z3/bin/z3`
