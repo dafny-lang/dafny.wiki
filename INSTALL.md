@@ -98,10 +98,15 @@ though this version can lag the release on the Dafny github releases page
 
 Within the unzipped Mac distribution, the dafny executable is `dafny/dafny`
 
-If you intend to use the Dafny compiler, install the appropriate tools as described [here](#compiling-dafny).
+If you intend to use the Dafny compiler, you'll need a few extra dependencies:
+* For Javascript, you'll need Node and the `biginteger.js` package from NPM: `brew install node && npm install bignumber.js`
+* For Go, you'll need the Go compiler: `brew install go`
+* For C#, the .NET SDK described above is sufficient
+* For Java and C++, the standard macOS command-line tools for Xcode are sufficient
+* For Python, the standard Python installation is sufficient
 
 After the compiler dependencies are installed, you can run a quick test of the installation by running the script 
-`$INSTALL/dafny/quicktest.sh`
+`$INSTALL/dafny/quicktest.sh`.
 
 ## NuGet (Binary)
 
