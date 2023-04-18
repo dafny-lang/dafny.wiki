@@ -279,7 +279,8 @@ Dafny is tightly integrated with Boogie. Sometimes we want to make Boogie change
 Steps to use:
 * `git clone git@github.com:dafny-lang/dafny.git --recurse-submodules`
 * `cd dafny` 
-* `git clone git@github.com:boogie-org/boogie.git`
+* `git clone -b v<Boogie version> git@github.com:boogie-org/boogie.git`
+  * The required version of Boogie shows up as the version attached to the `Boogie.ExecutionEngine` dependency in this file: https://github.com/dafny-lang/dafny/blob/master/Source/DafnyCore/DafnyCore.csproj#L34 
 * `git apply customBoogie.patch`
 * `dotnet build Source/Dafny.sln`
 
