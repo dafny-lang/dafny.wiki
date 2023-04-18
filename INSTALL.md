@@ -113,7 +113,7 @@ After the compiler dependencies are installed, you can run a quick test of the i
 The .NET [NuGet](https://www.nuget.org/) repository collects .NET libraries and tools for easy installation. Dafny is available on NuGet, and can be installed as follows:
 
 * Install .NET 6.0 as described for your platform in one of the subsections above.
-* Install a binary version of Z3 4.8.5 for your platform from its [GitHub releases page](https://github.com/Z3Prover/z3/releases/tag/Z3-4.8.5) and put the `z3` executable in your `PATH`.
+* Install a binary version of Z3 4.12.1 for your platform from its [GitHub releases page](https://github.com/Z3Prover/z3/releases/tag/Z3-4.12.1) and put the `z3` executable in your `PATH`.
 * Install Dafny using `dotnet tool install --global dafny` (or leave out the `--global` to use with `dotnet tool run` from the source directory of a .NET project).
 
 # Building (and developing) from source code
@@ -149,7 +149,7 @@ or open Visual Studio, and open `dafny/Source/Dafny.sln`, and click on Build > B
 
 To run Dafny on a particular file, or to run the tests, you'll have to install a prover such as CVC4 or [z3](https://github.com/Z3Prover/z3).
 For [z3](https://github.com/Z3Prover/z3), do the following:
-1. Go to [the release of version 4.8.5](https://github.com/Z3Prover/z3/releases/tag/Z3-4.8.5), download the zip according to your system
+1. Go to [the release of version 4.12.1](https://github.com/Z3Prover/z3/releases/tag/Z3-4.12.1), download the zip according to your system
 2. Unzip the content of the Z3 folder into `dafny\Binaries\z3` so that `dafny\Binaries\z3\bin\z3.exe` exists.
 3. (optional, depending on configuration) Make sure the `dafny\Binaries\z3\bin` folder is accessible from the command line by updating the PATH environment variable.
 
@@ -182,16 +182,16 @@ To install pre-commit checks to verify the style of the source code, perform
 
 If you had any pre-commit scripts before, [follow these steps](https://github.com/dafny-lang/dafny/wiki/INSTALL#keeping-existing-pre-commit-hooks-when-building-from-source) to keep them.
 
-2. Install Z3 version 4.8.5 (not the most recent version of Z3)
+2. Install Z3 version 4.12.1 (not the most recent version of Z3)
        
        `make z3-ubuntu`
 
    OR
 
        cd dafny/Binaries
-       wget https://github.com/Z3Prover/z3/releases/download/Z3-4.8.5/z3-4.8.5-x64-ubuntu-16.04.zip
-       unzip z3-4.8.5-x64-ubuntu-16.04.zip
-       mv z3-4.8.5-x64-ubuntu-16.04 z3
+       wget https://github.com/Z3Prover/z3/releases/download/Z3-4.12.1/z3-4.12.1-x64-ubuntu-16.04.zip
+       unzip z3-4.12.1-x64-ubuntu-16.04.zip
+       mv z3-4.12.1-x64-ubuntu-16.04 z3
 
 3. Install the compiler dependences as described [here](#compiling-dafny).
 
@@ -225,7 +225,7 @@ To install pre-commit checks to verify the style of the source code, perform
 
 If you had any pre-commit scripts before, [follow these steps](https://github.com/dafny-lang/dafny/wiki/INSTALL#keeping-existing-pre-commit-hooks-when-building-from-source) to keep them.
 
-3. Download and unpack Z3 (Dafny looks for `z3` in Binaries/z3/bin/) version 4.8.5 (note, this is not the latest version of Z3). You can use
+3. Download and unpack Z3 (Dafny looks for `z3` in Binaries/z3/bin/) version 4.12.1 (note, this is not the latest version of Z3). You can use
 
        brew install wget
        make z3-mac
@@ -233,9 +233,9 @@ If you had any pre-commit scripts before, [follow these steps](https://github.co
 or
 
        cd dafny/Binaries
-       wget https://github.com/Z3Prover/z3/releases/download/Z3-4.8.5/z3-4.8.5-x64-osx-10.14.2.zip
-       unzip z3-4.8.5-x64-osx-10.14.2.zip
-       mv z3-4.8.5-x64-osx-10.14.2 z3
+       wget https://github.com/Z3Prover/z3/releases/download/Z3-4.12.1/z3-4.12.1-x64-osx-10.14.2.zip
+       unzip z3-4.12.1-x64-osx-10.14.2.zip
+       mv z3-4.12.1-x64-osx-10.14.2 z3
 
 4. Install the compiler dependences as described [here](#compiling-dafny).
 
