@@ -1,7 +1,7 @@
 
 This page has instructions for installing Dafny for developers.
 
-[User installation instructions](https://dafny.org/latest/Installation) are in the project's repository.
+[User installation instructions](https://dafny.org/dafny/Installation) are in the project's repository.
 Those instructions are a necessary precursor to these.
 
 # Building (and developing) from source code
