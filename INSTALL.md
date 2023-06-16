@@ -4,10 +4,6 @@ This page has instructions for installing Dafny for developers.
 [User installation instructions](https://dafny.org/dafny/Installation) are in the project's repository.
 Those instructions are a necessary precursor to these.
 
-To work with JavaScript, make sure you run
-
-    npm install bignumber.js
-
 # Building (and developing) from source code
 
 If you want access to the very latest Dafny developments or you want to extend Dafny yourself, install the source code, as explained here.
@@ -131,12 +127,17 @@ or
 
 4. Install the compiler dependences as described [here](#compiling-dafny).
 
-5. Run Dafny using the `dafny` shell script in the Scripts directory:
+5. Install backend-dependencies as needed.
+- To compile to JavaScript, make sure you have Node.js installed and run
+
+    npm install bignumber.js$
+
+6. Run Dafny using the `dafny` shell script in the Scripts directory:
        dafny/Scripts/dafny
    You can run a quick test of the installation by executing
        dafny/Scripts/quicktest.sh
 
-6. To execute the integration tests: `cd dafny/Source/IntegrationTests; dotnet test -v:n`.
+7. To execute the integration tests: `cd dafny/Source/IntegrationTests; dotnet test -v:n`.
      Make sure you [install all the dependencies](#compiling-dafny) to compile Dafny to other languages and run them.
 The tests take a while, depending on your machine, but emit progress output.
 
