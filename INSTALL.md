@@ -4,6 +4,10 @@ This page has instructions for installing Dafny for developers.
 [User installation instructions](https://dafny.org/dafny/Installation) are in the project's repository.
 Those instructions are a necessary precursor to these.
 
+To work with JavaScript, make sure you run
+
+    npm install bignumber.js
+
 # Building (and developing) from source code
 
 If you want access to the very latest Dafny developments or you want to extend Dafny yourself, install the source code, as explained here.
