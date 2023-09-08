@@ -1,4 +1,3 @@
-
 This page has instructions for installing Dafny for developers.
 
 [User installation instructions](https://dafny.org/dafny/Installation) are in the project's repository.
@@ -128,16 +127,16 @@ or
 4. Install the compiler dependences as described [here](#compiling-dafny).
 
 5. Install backend-dependencies as needed.
-- To compile to JavaScript, make sure you have Node.js installed and run
+6. To compile to JavaScript, make sure you have Node.js installed and run
 
-    npm install bignumber.js
+       npm install bignumber.js
 
-6. Run Dafny using the `dafny` shell script in the Scripts directory:
+7. Run Dafny using the `dafny` shell script in the Scripts directory:
        dafny/Scripts/dafny
    You can run a quick test of the installation by executing
        dafny/Scripts/quicktest.sh
 
-7. To execute the integration tests: `cd dafny/Source/IntegrationTests; dotnet test -v:n`.
+8. To execute the integration tests: `cd dafny/Source/IntegrationTests; dotnet test -v:n`.
      Make sure you [install all the dependencies](#compiling-dafny) to compile Dafny to other languages and run them.
 The tests take a while, depending on your machine, but emit progress output.
 
@@ -185,4 +184,3 @@ Alternatively, you can build a local checkout of Boogie separately and copy the 
 * `Scripts/use-local-boogie.sh`
 
 This can be useful for certain debugging scenarios in which you want to temporarily use a custom Boogie version, because cleaning and rebuilding automatically reverts to the standard version, and because Boogie can then easily be built with different compilation flags than Dafny.
-
