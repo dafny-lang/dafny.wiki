@@ -130,7 +130,7 @@ or
 5. Install backend-dependencies as needed.
 - To compile to JavaScript, make sure you have Node.js installed and run
 
-    npm install bignumber.js$
+    npm install bignumber.js
 
 6. Run Dafny using the `dafny` shell script in the Scripts directory:
        dafny/Scripts/dafny
