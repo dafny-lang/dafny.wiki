@@ -120,9 +120,9 @@ If you had any pre-commit scripts before, [follow these steps](https://github.co
 or
 
        cd dafny/Binaries
-       wget https://github.com/Z3Prover/z3/releases/download/Z3-4.12.1/z3-4.12.1-x64-osx-10.14.2.zip
-       unzip z3-4.12.1-x64-osx-10.14.2.zip
-       mv z3-4.12.1-x64-osx-10.14.2 z3
+       wget https://github.com/Z3Prover/z3/releases/download/z3-4.12.1/z3-4.12.1-x64-osx-10.16.zip
+       unzip z3-4.12.1-x64-osx-10.16.zip
+       mv z3-4.12.1-x64-osx-10.16 z3
 
 4. Install the compiler dependences as described [here](#compiling-dafny).
 
