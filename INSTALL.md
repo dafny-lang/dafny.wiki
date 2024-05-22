@@ -76,9 +76,9 @@ If you had any pre-commit scripts before, [follow these steps](https://github.co
    OR
 
        cd dafny/Binaries
-       wget https://github.com/Z3Prover/z3/releases/download/Z3-4.12.1/z3-4.12.1-x64-ubuntu-16.04.zip
-       unzip z3-4.12.1-x64-ubuntu-16.04.zip
-       mv z3-4.12.1-x64-ubuntu-16.04 z3
+       wget https://github.com/dafny-lang/solver-builds/releases/download/snapshot-2023-08-02/z3-4.12.1-x64-ubuntu-20.04-bin.zip
+       unzip z3-4.12.1-x64-ubuntu-20.04-bin.zip
+       mv z3-4.12.1 z3
 
 3. Install the compiler dependences as described [here](#compiling-dafny).
 
@@ -120,9 +120,9 @@ If you had any pre-commit scripts before, [follow these steps](https://github.co
 or
 
        cd dafny/Binaries
-       wget https://github.com/Z3Prover/z3/releases/download/z3-4.12.1/z3-4.12.1-x64-osx-10.16.zip
-       unzip z3-4.12.1-x64-osx-10.16.zip
-       mv z3-4.12.1-x64-osx-10.16 z3
+       wget https://github.com/dafny-lang/solver-builds/releases/download/snapshot-2023-08-02/z3-4.12.1-x64-macos-11-bin.zip
+       unzip z3-4.12.1-x64-macos-11-bin.zip
+       mv z3-4.12.1 z3
 
 4. Install the compiler dependences as described [here](#compiling-dafny).
 
