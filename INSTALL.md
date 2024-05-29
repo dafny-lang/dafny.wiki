@@ -7,7 +7,7 @@ Those instructions are a necessary precursor to these.
 
 If you want access to the very latest Dafny developments or you want to extend Dafny yourself, install the source code, as explained here.
 
-Note that the Dafny integration tests are mainly written using the syntax defined by the [LLVM Integrated Tester (LIT) tool](https://llvm.org/docs/CommandGuide/lit.html), but are actually run using a custom xUnit adaptor in the `IntegrationTests` package. The configuration files for LIT are still temporarily present in the `Test` directory and therefore LIT is still likely to work, but its use is deprecated and will not be supported in the future. See [here](https://github.com/dafny-lang/dafny/blob/master/Test/README.md) for more details.
+Note that the Dafny integration tests are mainly written using the syntax defined by the [LLVM Integrated Tester (LIT) tool](https://llvm.org/docs/CommandGuide/lit.html), but are actually run using a custom xUnit adaptor in the `IntegrationTests` package. The configuration files for LIT are still temporarily present in the `Test` directory and therefore LIT is still likely to work, but its use is deprecated and will not be supported in the future. See [here](https://github.com/dafny-lang/dafny/blob/master/Source/IntegrationTests/README.md) for more details.
 
 ## Windows (Source)
 
