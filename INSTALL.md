@@ -71,7 +71,7 @@ If you had any pre-commit scripts before, [follow these steps](https://github.co
 
 2. Install Z3 version 4.12.1 (not the most recent version of Z3)
        
-       `make z3-ubuntu`
+       make z3-ubuntu
 
    OR
 
