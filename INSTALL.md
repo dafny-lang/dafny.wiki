@@ -94,7 +94,7 @@ The tests take a while, depending on your machine, but emit progress output.
 ## Mac (Source)
 
 0. Dependencies:
-   * Install .NET (6.0): `brew install dotnet-sdk`
+   * Install .NET 8 or higher: `brew install dotnet-sdk`
    * [python3 and pip3 are needed but they are likely already part of the Mac installation]
    * (Optional) Install java (possibly use `brew install openjdk@8`)
    * (Optional) Install gradle (possibly use `brew install gradle`)
